@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 教案怎麼做？帶活動之前，我會先想好這三件事｜施昱廷 職能治療師</title>
+  <meta name="description" content="設計活動教案前，先想好前置確認、發想題材、活動遊戲分級三件事，再交給生成式 AI 製作。以猜價格大挑戰等實際教案示範，附給 AI 的說明範本、Google AI Studio 操作步驟與常見問題。">
+  <meta name="author" content="施昱廷 Shih, Yu-Ting">
+  <meta name="keywords" content="AI 教案,AI 教案設計,生成式 AI,GAI 教學,Google AI Studio,互動教案,活動設計,認知活動,教案分級,prompt 範本">
+  <link rel="canonical" href="https://otshih.com/articles/ai-lesson-plan-design/">
+
+  <!-- Favicon / App icons -->
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="施昱廷個人品牌官網">
+  <meta property="og:url" content="https://otshih.com/articles/ai-lesson-plan-design/">
+  <meta property="og:title" content="AI 教案怎麼做？帶活動之前，我會先想好這三件事">
+  <meta property="og:description" content="帶活動之前，先想好前置確認、發想題材、活動遊戲分級三件事，再交給 AI 製作，做出來的才是現場帶得起來的教案。">
+  <meta property="og:image" content="https://otshih.com/assets/articles/ai-lesson-00.jpg">
+  <meta property="article:published_time" content="2026-11-11">
+  <meta property="article:modified_time" content="2026-11-11">
+  <meta property="article:author" content="施昱廷">
+  <meta name="theme-color" content="#13262F">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/article.css?v=20261111c">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI 教案怎麼做？帶活動之前，我會先想好這三件事",
+  "description": "設計活動教案前，先想好前置確認、發想題材、活動遊戲分級三件事，再交給生成式 AI 製作。以猜價格大挑戰等實際教案示範，附給 AI 的說明範本、Google AI Studio 操作步驟與常見問題。",
+  "image": "https://otshih.com/assets/articles/ai-lesson-00.jpg",
+  "datePublished": "2026-11-11",
+  "dateModified": "2026-11-11",
+  "inLanguage": "zh-TW",
+  "author": {
+    "@type": "Person",
+    "name": "施昱廷",
+    "jobTitle": "職能治療師",
+    "url": "https://otshih.com/about/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "施昱廷",
+    "url": "https://otshih.com/"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://otshih.com/articles/ai-lesson-plan-design/"
+  },
+  "about": [
+    "AI 教案",
+    "生成式 AI",
+    "活動設計",
+    "教案設計",
+    "Google AI Studio"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "首頁",
+      "item": "https://otshih.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "專欄文章",
+      "item": "https://otshih.com/articles/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AI 教案怎麼做？",
+      "item": "https://otshih.com/articles/ai-lesson-plan-design/"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "什麼是 AI 教案？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用生成式 AI（GAI）協助設計的教案。從發想題材、出題、分級，到做成紙本、簡報或互動網頁，都可以請 AI 幫忙。現場要帶什麼、對象適合什麼，還是由帶領者判斷。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "生成式 AI 可以幫教案設計做哪些事？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "我最常用在五件事：發想一個主題可以搭配哪些玩法、找市面上的參考教材與資料、同一題出三種難度、做成互動網頁或簡報，以及用講的修改版面和內容。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "不會寫程式，也能做出互動教案嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以。Google AI Studio 用打字描述就能做出可以玩的網頁，修改也是用講的。我的《猜價格大挑戰》，第一版就是這樣做出來的。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "要用哪一個 AI 工具？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "發想和出題，用 ChatGPT、Gemini、Claude 這類聊天工具都可以。要做成可以玩的網頁，Google AI Studio 比較好入門。想一次產出簡報、講義等多種檔案，可以試試 Claude Code 或 ChatGPT 的 Agent。工具和方案常常改變，使用前請先看官方說明。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "給 AI 的指令要怎麼寫？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "照三件事分成三段寫：前置確認寫現場和對象，發想題材寫主題和玩法，活動遊戲分級寫難度和聊天問題。最後加一句「先做最簡單的版本」，並寫清楚不要什麼。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "只打一句話，AI 做得出來嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "做得出來。我試過只打「幫我做給失智長輩的臺灣美食遊戲」，AI 做了 5 個遊戲，看起來也很完整，可是 15 分鐘帶不完，裡面的故事和典故也不知道對不對。三件事想好再交給它，會省下很多修改的時間。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 做出來的教案，可以直接拿去帶嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "建議先自己玩一輪，再實際帶一輪。價格、年代、單位這些內容要查證，畫面看不看得懂、難度接不接得住，要到現場才知道。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "參與者的資料可以放進去嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不要。請用化名，也不要放病歷、成績或個人照片。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "AI 會取代設計教案的人嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "我覺得不會。「AI 給得了資訊，給不了系統思維與臨場的判斷力。」現場有什麼、對象是誰、卡住時怎麼接，還是要靠帶領者。"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+  <nav class="topbar" id="topnav">
+    <div class="container">
+      <a href="/" class="brand">
+        <span class="brand-name">施昱廷</span>
+        <span class="brand-sub">SHIH · YU-TING · OT</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/">首頁</a></li>
+        <li><a href="/about/">關於我</a></li>
+        <li><a href="/articles/" class="active">專欄文章</a></li>
+      </ul>
+      <a href="/#contact" class="nav-cta">邀約合作</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <nav class="breadcrumb" aria-label="麵包屑">
+      <a href="/">首頁</a><span>›</span><a href="/articles/">專欄文章</a><span>›</span><span>AI 教案</span>
+    </nav>
+  </div>
+
+  <header class="article-head">
+    <div class="container">
+      <div class="wrap">
+        <div class="tag-row">
+          <span class="tag audience-b">給帶活動的人</span>
+          <span class="tag">AI 教案</span>
+          <span class="tag">生成式 AI</span>
+        </div>
+        <h1 class="article-h1">AI 教案怎麼做？帶活動之前，我會先想好這三件事</h1>
+        <p class="article-lede">帶活動之前，先想好前置確認、發想題材、活動遊戲分級三件事，再交給 AI 製作，做出來的才是現場帶得起來的教案。</p>
+        <div class="byline">
+          <strong>施昱廷</strong> 職能治療師
+          <span class="dot"></span><span>2026-11-11</span>
+          <span class="dot"></span><span>閱讀約 8 分鐘</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <figure class="cover-figure">
+      <img src="/assets/articles/ai-lesson-00.jpg" alt="AI 教案怎麼做？帶活動之前先想好三件事：前置確認、發想題材、活動遊戲分級，再交給 AI 製作" width="1600" height="900">
+    </figure>
+
+    <article class="prose">
+
+      <p>「你的活動教案，是怎麼用 AI 做出來的？」</p>
+
+      <p>最近很多人問我這個問題。</p>
+
+      <p>我的回答是：帶活動之前，我會先想好三件事，<strong>前置確認、發想題材、活動遊戲分級</strong>。這三件事想清楚了，再交給 AI 製作，做出來的東西才會是現場帶得起來的教案。</p>
+
+      <p>下面我用自己做過的幾份教案，一步一步說明。</p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-01.jpg" alt="流程圖：前置確認、發想題材、活動遊戲分級，最後交給 AI 製作，不合適再回頭調整" loading="lazy" width="1600" height="900">
+  <figcaption>圖 1｜帶活動之前的三件事</figcaption>
+</figure>
+
+      <h2>一、前置確認：現場有什麼？對象是誰？</h2>
+
+      <p>設計教案之前，必須先了解現場的環境條件與背景條件，並確認對象的狀況。</p>
+
+      <p><mark>同一份教案，換一個場地，可能就帶不起來。</mark>有的教室沒有投影；同樣一個主題，給長輩、給國小學生、給企業學員，甚至是失智症長者，適合的玩法也完全不同。</p>
+
+      <p>我通常會先確認這三類事情：</p>
+
+      <div class="table-wrap"><table><thead><tr><th>確認什麼</th><th>我會問的問題</th></tr></thead><tbody><tr><td>環境條件</td><td>有沒有投影或電視？有沒有網路？座位怎麼排？</td></tr><tr><td>背景條件</td><td>在什麼單位帶？大約幾個人？活動多長？誰來帶？</td></tr><tr><td>對象狀況</td><td>年齡和能力如何？對這個主題熟不熟？有沒有不能碰的話題？學習動機？</td></tr></tbody></table></div>
+
+      <p>以我做的《猜價格大挑戰》為例，對象是一群長輩，現場用 16:9 的電腦投影，大家一起玩。所以設計時就先決定好兩件事：用舉右手、舉左手來回答，題目要在一個畫面裡看完，不能上下滑動。</p>
+
+      <p>這些答案，後面都會直接寫進給 AI 的說明裡。</p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-02.jpg" alt="AI 示意圖：長輩在活動室看電視上的香蕉與高麗菜二選一題目，舉手回答" loading="lazy" width="1600" height="900">
+  <figcaption>圖 2｜前置確認：先看現場與對象（AI 示意圖）</figcaption>
+</figure>
+
+      <h2>二、發想題材：同一個主題，可以怎麼玩？</h2>
+
+      <p>題材決定要聊什麼，遊戲性決定要怎麼玩。<mark>同一個主題搭配不一樣的遊戲性，練到的能力也會不一樣。</mark></p>
+
+      <p>以「食物」這個主題來說，我替長輩做過三種不同的玩法：</p>
+
+      <div class="table-wrap"><table><thead><tr><th>教案</th><th>怎麼玩</th><th>練到什麼</th></tr></thead><tbody><tr><td>蔬菜猜猜看</td><td>看影子、看剖面、拿放大鏡看表皮，猜是哪一種蔬菜</td><td>視知覺</td></tr><tr><td>猜價格大挑戰</td><td>兩樣商品放一起，挑出比較便宜或比較貴的</td><td>記憶提取、比較、判斷</td></tr><tr><td>阿公阿嬤的料理教室</td><td>食材一樣一樣上桌，猜今天煮什麼</td><td>從線索推出答案</td></tr></tbody></table></div>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-03.jpg" alt="同一個主題「食物」搭配三種遊戲性：蔬菜猜猜看、猜價格大挑戰、阿公阿嬤的料理教室" loading="lazy" width="1600" height="900">
+  <figcaption>圖 3｜同一個主題，不同的遊戲性</figcaption>
+</figure>
+
+      <p>題材也可以參考目前市面上既有的教材，再加以優化。</p>
+
+      <p>像《蔬菜猜猜看》，就是參考日本日照中心很常玩的兩種益智遊戲：看影子猜東西、看切開的剖面猜東西。我把內容換成台灣常見的蔬菜，再加上放大鏡看表皮的第三關，讓線索一張一張變清楚。</p>
+
+      <p>AI 在這一步很好用。可以請它列出一個主題能搭配哪些玩法，或是把一份紙本教材改成互動版。找到之後，再回到前置確認看一次：現場做不做得到？對象玩不玩得來？</p>
+
+      <p>內容也要正確。價格、單位、年代都要查過，像猜價格的商品要標清楚單位，香蕉是一串，蔬菜和肉品是一斤（600 公克），大家比較的才是同一件事。</p>
+
+      <h2>三、活動遊戲分級：怎麼讓每個人都接得住？</h2>
+
+      <p>找完教材之後，接下來要想難易度的分級。</p>
+
+      <p>分級是為了讓活動練到對象需要的能力，以長輩來說，就是認知功能。太簡單，沒有挑戰；太難，容易挫折，下次就不想玩了。</p>
+
+      <p>同一個猜價格，可以這樣調難度：</p>
+
+      <div class="table-wrap"><table><thead><tr><th>難度</th><th>題目</th><th>調了什麼</th></tr></thead><tbody><tr><td>簡單</td><td>雞蛋一斤 vs 乾香菇一斤，哪個便宜？</td><td>價差很大，一看就知道</td></tr><tr><td>中等</td><td>五花肉一斤 vs 牛肋條一斤，哪個便宜？</td><td>價差變小，要想一下</td></tr><tr><td>困難</td><td>青蔥一斤大約多少錢？</td><td>不給選項，自己想</td></tr></tbody></table></div>
+
+      <p>能調的地方還有很多：選項從 2 個變 4 個、從看圖變成看字、提示從多到少。<mark>第一題最好讓每個人都答得出來，有人卡住，就當場降一級。</mark></p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-04.jpg" alt="活動遊戲分級：簡單、中等、困難三級題目，以及選項、線索、提示三個可調整的地方" loading="lazy" width="1600" height="900">
+  <figcaption>圖 4｜活動遊戲分級</figcaption>
+</figure>
+
+      <h2>過程中最重要的是什麼？</h2>
+
+      <p>是參與的人願不願意開口回答。</p>
+
+      <p><mark>遊戲只是開頭，讓大家說出自己的想法，這才是一個好活動。</mark>以長輩來說，只要聊到菜價，眼睛都會亮起來。買了一輩子的菜，什麼貴、什麼便宜，他們心裡都有一把尺。猜完價格之後，就是最好的聊天時機。</p>
+
+      <p>我會由淺入深地問：</p>
+
+      <ol class="steps"><li><strong>給二選一選項</strong>：「您平常都去市場，還是超市？」</li><li><strong>多選題選項</strong>：「您最常買哪種菜？高麗菜、空心菜，還是地瓜葉？」</li><li><strong>封閉式問題</strong>：「以前家裡都是誰去買菜？」</li></ol>
+
+      <p>前兩題有選項，聽完就能回答；第三題沒有選項，要自己想，可是答案很明確，不會不知道從哪裡說起。三題都接得住，再請他多說一點，像是「那時候都去哪裡買？」</p>
+
+      <p>換成學生，也可以照同樣的順序問：先給兩個選項，再給多個選項，最後不給選項，請他直接回答。</p>
+
+      <p>如果有人卡住，就往回退一步：從封閉式問題退回多選題、二選一，或是由帶領者先講自己的例子。也記得留退路，問感受不考記憶，「記不清楚也沒關係」。</p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-05.jpg" alt="由淺入深地問：二選一、多選題、封閉式問題，再請對方多說一點；卡住就往回退一步" loading="lazy" width="1600" height="900">
+  <figcaption>圖 5｜由淺入深地問，讓大家願意開口</figcaption>
+</figure>
+
+      <h2>三件事想好之後，怎麼交給 AI？</h2>
+
+      <p>把三件事的結果，照順序告訴 AI 就可以了。</p>
+
+      <p><mark>前置確認告訴它現場和對象，發想題材告訴它主題和玩法，活動遊戲分級告訴它難度和聊天問題。</mark>說得越清楚，第一版就越接近現場要的樣子。</p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-06.jpg" alt="把前置確認、發想題材、活動遊戲分級寫進給 AI 的說明，AI 做出第一版後實際帶一輪再修改" loading="lazy" width="1600" height="900">
+  <figcaption>圖 6｜三件事寫進給 AI 的說明</figcaption>
+</figure>
+
+      <p>可以直接套用這個範本：</p>
+
+      <pre class="prompt">請幫我做一個團體活動的互動網頁。
+
+【前置確認】
+現場：＿＿（例如用 16:9 的電腦投影，一個畫面看完，不要上下滑動）
+對象：＿＿（例如 12 位健康長者／30 位國小五年級學生）
+帶領方式：＿＿（例如大家舉右手、舉左手回答，我按下一頁）
+
+【發想題材】
+主題：＿＿
+玩法：＿＿（例如兩樣商品放一起，挑出比較便宜的）
+內容：只使用我提供的資料：＿＿（題目、答案、單位）
+
+【活動遊戲分級】
+難度：簡單＿＿；中等＿＿；困難＿＿（由帶領者依現場選一種）
+每題結束後的聊天問題：二選一＿＿；多選題＿＿；封閉式問題＿＿
+不要：＿＿（例如排名、倒數計時、答錯時的紅叉）
+
+先做最簡單的版本。內容全部寫在程式內，執行時不要呼叫 AI。</pre>
+
+      <p>如果你沒寫過程式，我建議從 Google AI Studio 開始，用瀏覽器就能做：</p>
+
+      <figure>
+  <img src="/assets/articles/ai-lesson-07.jpg" alt="Google AI Studio 操作畫面：貼上說明、右邊預覽第一版、用講的修改、分享" loading="lazy" width="1600" height="900">
+  <figcaption>圖 7｜Google AI Studio 操作畫面（2026 年 11 月）</figcaption>
+</figure>
+
+      <ol class="steps"><li><strong>貼上說明</strong>：打開 <a class="inline" href="https://aistudio.google.com/apps" target="_blank" rel="noopener">aistudio.google.com/apps</a>，登入 Google 帳號，把整段說明貼進中間的輸入框送出。介面是英文的，可是可以直接打中文。</li><li><strong>看第一版</strong>：等幾分鐘，右邊的 Preview 會出現可以玩的畫面。</li><li><strong>用講的修改</strong>：左下角的輸入框可以繼續對話，一次改一件事。改壞了，可以按 Restore 回到前一個版本。</li><li><strong>帶一輪再分享</strong>：實際帶一輪，確認大家接得住，再用右上角的 Share 分享。</li></ol>
+
+      <p>AI 常常會多做一些東西。做《猜價格大挑戰》時，第一版另外多了帶領者模式、市場圖鑑和自訂題目。這時候就回到前置確認：現場用不用得到？對象看不看得懂？用不到的，就請 AI 拿掉。</p>
+
+      <p>分享前也要注意，App 預設是私人的；<a class="inline" href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener">官方說明</a>提到，被分享的人可以看到程式碼並複製，所以不要放未授權的素材和參與者的個資。</p>
+
+      <p>AI 讓做教案變快了，可是現場有什麼、對象是誰、怎麼讓大家願意開口，還是要靠帶領者先想清楚。</p>
+
+      <h2>常見問題 FAQ</h2>
+
+      <h3>Q1：什麼是 AI 教案？</h3>
+
+      <p>用生成式 AI（GAI）協助設計的教案。從發想題材、出題、分級，到做成紙本、簡報或互動網頁，都可以請 AI 幫忙。現場要帶什麼、對象適合什麼，還是由帶領者判斷。</p>
+
+      <h3>Q2：生成式 AI 可以幫教案設計做哪些事？</h3>
+
+      <p>我最常用在五件事：發想一個主題可以搭配哪些玩法、找市面上的參考教材與資料、同一題出三種難度、做成互動網頁或簡報，以及用講的修改版面和內容。</p>
+
+      <h3>Q3：不會寫程式，也能做出互動教案嗎？</h3>
+
+      <p>可以。Google AI Studio 用打字描述就能做出可以玩的網頁，修改也是用講的。我的《猜價格大挑戰》，第一版就是這樣做出來的。</p>
+
+      <h3>Q4：要用哪一個 AI 工具？</h3>
+
+      <p>發想和出題，用 ChatGPT、Gemini、Claude 這類聊天工具都可以。要做成可以玩的網頁，Google AI Studio 比較好入門。想一次產出簡報、講義等多種檔案，可以試試 Claude Code 或 ChatGPT 的 Agent。工具和方案常常改變，使用前請先看官方說明。</p>
+
+      <h3>Q5：給 AI 的指令要怎麼寫？</h3>
+
+      <p>照三件事分成三段寫：前置確認寫現場和對象，發想題材寫主題和玩法，活動遊戲分級寫難度和聊天問題。最後加一句「先做最簡單的版本」，並寫清楚不要什麼。</p>
+
+      <h3>Q6：只打一句話，AI 做得出來嗎？</h3>
+
+      <p>做得出來。我試過只打「幫我做給失智長輩的臺灣美食遊戲」，AI 做了 5 個遊戲，看起來也很完整，可是 15 分鐘帶不完，裡面的故事和典故也不知道對不對。三件事想好再交給它，會省下很多修改的時間。</p>
+
+      <h3>Q7：AI 做出來的教案，可以直接拿去帶嗎？</h3>
+
+      <p>建議先自己玩一輪，再實際帶一輪。價格、年代、單位這些內容要查證，畫面看不看得懂、難度接不接得住，要到現場才知道。</p>
+
+      <h3>Q8：參與者的資料可以放進去嗎？</h3>
+
+      <p>不要。請用化名，也不要放病歷、成績或個人照片。</p>
+
+      <h3>Q9：AI 會取代設計教案的人嗎？</h3>
+
+      <p>我覺得不會。「AI 給得了資訊，給不了系統思維與臨場的判斷力。」現場有什麼、對象是誰、卡住時怎麼接，還是要靠帶領者。</p>
+
+      <div class="callout warn">
+        <p><strong>此為衛教文章，不能代表醫囑。</strong></p>
+      </div>
+
+    </article>
+
+    <div class="refs">
+      <details>
+        <summary>參考資料與作者註</summary>
+        <div class="refs-body">
+          <h5>參考資料</h5>
+          <p>Google. (n.d.). <em>Build mode in Google AI Studio</em>. Retrieved November 8, 2026, from <a href="https://aistudio.google.com/docs/aistudio-build-mode" target="_blank" rel="noopener">https://aistudio.google.com/docs/aistudio-build-mode</a></p>
+          <h5>作者註</h5>
+          <p>AI Studio 畫面與按鈕為 2026 年 11 月的樣子，日後可能改變。分級表的價格關係依 2026 年 8 月製作教案時的參考行情，實際價格會變動。圖 2 為 AI 生成的示意圖。</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="author-card">
+      <img src="/assets/about/portrait-window.jpg" alt="施昱廷 職能治療師">
+      <div>
+        <h4>施昱廷 職能治療師</h4>
+        <p>台灣第一位取得國際巴金森氏症（LSVT BIG）介入認證之職能治療師，台北市職能治療師公會理事。在企業、學界、醫療與社區累積授課逾 800 場，專長是把臨床做得到的事，翻譯成家裡也做得到的方法。</p>
+        <a href="/about/">完整認識昱廷 →</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="article-cta">
+    <div class="container">
+      <div class="cta-card">
+        <span class="eyebrow">Speaking · Workshop</span>
+        <h3>想讓團隊學會這套活動設計方法？</h3>
+        <p>從前置確認、發想題材、活動遊戲分級，到用 AI 做出第一版、現場帶一輪再修改，我可以帶著你的團隊一起實作，做出現場帶得起來的教案。</p>
+        <a href="/courses/" class="btn-primary">看課程與邀約方式</a>
+        <p class="cta-note">也歡迎追蹤 <a href="https://www.facebook.com/shihyuting.OT/" target="_blank" rel="noopener">Facebook 粉專「施昱廷 職能治療師」</a>，看更多免費教案與小遊戲。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="related">
+    <div class="container">
+      <h3>延伸閱讀</h3>
+      <div class="related-grid">
+        <a href="https://games.otshih.com/price/" class="related-card" target="_blank" rel="noopener">
+          <span class="rc-tag">免費小遊戲</span>
+          <h4>〈猜價格大挑戰〉</h4>
+          <p>兩樣商品放一起，挑出比較便宜的。文中範例的實際成品。</p>
+        </a>
+        <a href="https://games.otshih.com/veg-beta/" class="related-card" target="_blank" rel="noopener">
+          <span class="rc-tag">免費小遊戲</span>
+          <h4>〈蔬菜猜猜看〉</h4>
+          <p>看影子、看剖面、拿放大鏡看表皮，猜是哪一種蔬菜。</p>
+        </a>
+        <a href="/articles/stroke-enriched-environment/" class="related-card">
+          <span class="rc-tag">專欄文章</span>
+          <h4>不是不想動，是沒有想動的理由</h4>
+          <p>從一個貼在牆上的紅包，談怎麼讓活動對人有意義。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>Copyright © 2026 施昱廷. All Rights Reserved.</div>
+        <div class="footer-right">OTshih.com · Personal Brand CIS v1.3</div>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/article.js?v=20261111c" defer></script>
+</body>
+</html>
