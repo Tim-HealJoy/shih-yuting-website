@@ -386,3 +386,24 @@ footer { background: var(--jet-black); color: rgba(233, 230, 255, 0.45); padding
 @media (prefers-reduced-motion: reduce) {
   .toc-side, .to-top, .share-btn { transition: none; }
 }
+
+/* ---------- 文中延伸閱讀（讀到相關段落時順手連過去，參考 accuhit） ---------- */
+.prose .read-next {
+  margin: -8px 0 28px; padding: 13px 18px; background: var(--card);
+  border-left: 3px solid var(--olive-bark); border-radius: 0 6px 6px 0;
+  font-size: 15.5px; line-height: 1.6;
+}
+.prose .read-next span {
+  display: inline-block; margin-right: 12px; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 0.08em; color: var(--olive-bark);
+}
+.prose .read-next a {
+  color: var(--jet-black); font-weight: 700; text-decoration: underline;
+  text-decoration-color: rgba(19, 38, 47, 0.25); text-underline-offset: 4px; transition: color 0.2s;
+}
+.prose .read-next a::after { content: "\00a0→"; }
+.prose .read-next a:hover { color: var(--olive-bark); text-decoration-color: var(--olive-bark); }
+@media (max-width: 700px) {
+  .prose .read-next { padding: 12px 14px; font-size: 15px; }
+  .prose .read-next span { display: block; margin: 0 0 2px; }
+}
