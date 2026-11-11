@@ -242,3 +242,147 @@ footer { background: var(--jet-black); color: rgba(233, 230, 255, 0.45); padding
   .cta-card h3 { font-size: 23px; }
   .selftest, .callout, .prose blockquote { padding: 22px; }
 }
+
+/* ---------- 螢光筆重點句（2026-11-11 起專欄固定使用） ---------- */
+.prose mark {
+  background: linear-gradient(transparent 60%, rgba(252, 185, 0, 0.5) 60%);
+  color: inherit; font-weight: 700; padding: 0 2px;
+}
+
+/* ---------- 可複製的指令範本 ---------- */
+.prose pre.prompt {
+  margin: 0 0 26px; padding: 22px 24px; background: var(--card); border: 1px solid var(--line-soft);
+  border-left: 4px solid var(--olive-bark); border-radius: 4px;
+  font-family: inherit; font-size: 15px; line-height: 1.85; white-space: pre-wrap; word-break: break-word;
+}
+
+/* ===========================================================
+   OTshih.com — 文章頁閱讀體驗 v2（參考 accuhit 部落格）
+   目錄（內文編號版＋桌機側邊跟隨）、閱讀進度條、回到頂端、
+   FAQ 折疊卡、分享列；全部由 article.js 自動產生，各篇不用改內文
+   =========================================================== */
+
+/* 內文字級：參考 accuhit 18px，掃讀更輕鬆 */
+.prose { font-size: 18px; }
+.prose > p { color: rgba(19, 38, 47, 0.88); }
+.prose h2, .prose h3 { scroll-margin-top: 96px; }
+
+/* ---------- 閱讀進度條 ---------- */
+.read-progress {
+  position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+  background: var(--olive-bark); transform-origin: 0 50%; transform: scaleX(0);
+  z-index: 200; pointer-events: none;
+}
+
+/* ---------- 內文目錄（accuhit 編號樣式） ---------- */
+.toc {
+  margin: 40px 0 8px; padding: 26px 30px 18px; background: var(--card);
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.toc summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  font-family: var(--serif-tc); font-weight: 900; font-size: 19px; margin-bottom: 10px;
+}
+.toc summary::-webkit-details-marker { display: none; }
+.toc summary .toc-count { font-family: var(--sans-en); font-weight: 400; font-size: 12px; letter-spacing: 0.12em; color: var(--olive-bark); }
+.toc summary::after { content: "收合"; margin-left: auto; font-family: var(--sans-tc); font-weight: 400; font-size: 13px; color: var(--olive-bark); }
+.toc:not([open]) summary { margin-bottom: 0; }
+.toc:not([open]) summary::after { content: "展開"; }
+.toc ol { counter-reset: t; }
+.toc li { counter-increment: t; border-top: 1px dashed var(--line); }
+.toc li:first-child { border-top: none; }
+.toc a {
+  display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: baseline;
+  padding: 10px 0; font-size: 15.5px; line-height: 1.6; color: rgba(19, 38, 47, 0.82); transition: color 0.2s;
+}
+.toc a::before {
+  content: counter(t, decimal-leading-zero); font-family: var(--sans-en); font-weight: 500;
+  font-size: 14px; color: var(--olive-bark); border-right: 1px solid var(--line); padding-right: 10px;
+}
+.toc a:hover { color: var(--olive-bark); }
+
+/* ---------- 桌機側邊目錄（跟著捲動，標示目前段落） ---------- */
+.toc-side {
+  position: fixed; top: 112px; left: calc(50% + 380px + 44px); width: 210px;
+  max-height: calc(100vh - 160px); overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s; z-index: 50;
+}
+.toc-side.show { opacity: 1; visibility: visible; transform: none; }
+.toc-side .ts-title { font-family: var(--sans-en); font-size: 11px; letter-spacing: 0.24em; color: var(--olive-bark); text-transform: uppercase; margin-bottom: 12px; }
+.toc-side ol { border-left: 1px solid var(--line); }
+.toc-side a {
+  display: block; padding: 7px 0 7px 16px; margin-left: -1px; border-left: 2px solid transparent;
+  font-size: 13.5px; line-height: 1.55; color: rgba(19, 38, 47, 0.55); transition: all 0.2s;
+}
+.toc-side a:hover { color: var(--jet-black); }
+.toc-side a.active { color: var(--jet-black); font-weight: 700; border-left-color: var(--olive-bark); }
+.toc-side .ts-cta {
+  display: block; margin-top: 22px; padding: 16px; background: var(--jet-black); color: var(--lavender);
+  border-radius: 6px; font-size: 13px; line-height: 1.7; transition: background 0.2s;
+}
+.toc-side .ts-cta strong { display: block; color: #FFF; font-size: 14.5px; margin-bottom: 4px; }
+.toc-side .ts-cta:hover { background: var(--olive-bark); }
+@media (max-width: 1299px) { .toc-side { display: none; } }
+
+/* ---------- FAQ 折疊卡 ---------- */
+.faq-list { margin: 8px 0 34px; display: grid; gap: 12px; }
+.faq-item { background: var(--card); border: 1px solid var(--line-soft); border-radius: 6px; transition: border-color 0.2s, box-shadow 0.2s; }
+.faq-item[open] { border-color: var(--line); box-shadow: 0 8px 22px rgba(19, 38, 47, 0.05); }
+.faq-item summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 30px 1fr 20px; gap: 14px; align-items: start;
+  padding: 18px 22px; font-weight: 700; font-size: 16.5px; line-height: 1.65;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary .q {
+  width: 30px; height: 30px; border-radius: 100px; background: var(--olive-bark); color: #FFF;
+  font-family: var(--sans-en); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: -1px;
+}
+.faq-item summary::after { content: "＋"; color: var(--olive-bark); font-weight: 400; text-align: right; }
+.faq-item[open] summary::after { content: "－"; }
+.faq-item .faq-a { padding: 0 22px 20px 66px; }
+.faq-item .faq-a p { font-size: 16px; line-height: 1.9; color: rgba(19, 38, 47, 0.8); margin-bottom: 10px; }
+.faq-item .faq-a p:last-child { margin-bottom: 0; }
+
+/* ---------- 分享列 ---------- */
+.share-row {
+  max-width: 760px; margin: 48px auto 0; padding: 20px 0; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft);
+}
+.share-row .sr-label { font-size: 14px; color: rgba(19, 38, 47, 0.6); margin-right: auto; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 100px;
+  border: 1px solid var(--line); background: var(--card); font-size: 14px; cursor: pointer; font-family: inherit; color: var(--jet-black);
+  transition: all 0.2s;
+}
+.share-btn svg { width: 16px; height: 16px; }
+.share-btn:hover { border-color: var(--olive-bark); color: var(--olive-bark); transform: translateY(-1px); }
+.share-btn.line svg { color: #06C755; }
+.share-btn.fb svg { color: #1877F2; }
+
+/* ---------- 回到頂端 ---------- */
+.to-top {
+  position: fixed; right: 24px; bottom: 24px; width: 46px; height: 46px; border-radius: 100px; border: none;
+  background: var(--jet-black); color: var(--lavender); cursor: pointer; z-index: 90;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(19, 38, 47, 0.18);
+  opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s;
+}
+.to-top.show { opacity: 1; visibility: visible; transform: none; }
+.to-top:hover { background: var(--olive-bark); }
+.to-top svg { width: 18px; height: 18px; }
+
+@media (max-width: 700px) {
+  .prose { font-size: 17px; }
+  .toc { padding: 20px 20px 12px; }
+  .toc a { font-size: 15px; grid-template-columns: 32px 1fr; gap: 10px; }
+  .faq-item summary { padding: 16px; gap: 10px; grid-template-columns: 26px 1fr 16px; font-size: 16px; }
+  .faq-item summary .q { width: 26px; height: 26px; font-size: 12px; }
+  .faq-item .faq-a { padding: 0 16px 18px 16px; }
+  .share-row { gap: 8px; }
+  .share-row .sr-label { width: 100%; }
+  .share-btn { padding: 8px 13px; font-size: 13.5px; gap: 6px; }
+  .to-top { right: 16px; bottom: 16px; width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toc-side, .to-top, .share-btn { transition: none; }
+}
