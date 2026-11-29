@@ -10,10 +10,11 @@
 
 老闆在外面用手機 Claude App 的 Code 分頁交代修改時，一律照這個順序，**沒有老闆說「上線」不可以推 main**：
 
-1. 改完先推到 `preview` 分支：`git push -f origin HEAD:preview`（只產生預覽版本，正式站不受影響）。
-2. 等 1～3 分鐘，把預覽網址給老闆用手機看：`https://preview-shih-yuting-website.j2hsi9123.workers.dev/` ＋ 改到的那一頁路徑（例：`/articles/scooter-back-pain-stretches/`）。預覽網址加了 noindex，搜尋引擎不會收錄。
-3. 老闆說「上線」→ `git pull` → 推 main：`git push origin HEAD:main`。1～3 分鐘後到 https://otshih.com 對應頁確認。
+1. 先 `git pull origin main`，改完 commit，推到一個**新的**預覽分支，名稱用 `pv-月日-時分`（台灣時間，例：`git push origin HEAD:refs/heads/pv-1203-1415`）。每次都開新分支，**不要強制推送**（老闆的安全規則禁止 `git push -f`）。只產生預覽版本，正式站不受影響。
+2. 等 1～3 分鐘，把預覽網址給老闆用手機看：`https://pv-1203-1415-shih-yuting-website.j2hsi9123.workers.dev/` ＋ 改到的那一頁路徑（例：`/articles/scooter-back-pain-stretches/`）。預覽網址不給搜尋引擎收錄。要再改就重複步驟 1（再開一個新的 pv 分支）。
+3. 老闆說「上線」→ `git pull --rebase origin main` → 推 main：`git push origin HEAD:main`。1～3 分鐘後到 https://otshih.com 對應頁確認。
 4. 回報時只講：改了哪一頁、改了什麼、預覽或正式網址。
+5. 雲端網路若連不到 workers.dev 或 otshih.com（被擋），就請老闆自己點預覽網址檢查，不要因此跳過預覽直接上線。
 
 ## 跟老闆溝通
 
