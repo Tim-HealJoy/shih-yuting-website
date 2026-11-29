@@ -11,7 +11,7 @@
 
 - **字型**：DM Serif Display Italic + Noto Serif TC（標題）/ DM Sans + Noto Sans TC（內文）/ JetBrains Mono（數字）
 - **設計系統**：施昱廷個人品牌 CIS v1.3（夜霧深黑 + 橄欖樹皮 + 卡其米 + 薰衣草）
-- **部署**：Cloudflare Pages（自動從 `main` 分支部署）
+- **部署**：Cloudflare Workers Builds，push 到 `main` 約 1～3 分鐘自動上線（不要手動 `wrangler deploy`）
 
 ## 本地預覽
 
