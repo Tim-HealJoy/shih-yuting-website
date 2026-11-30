@@ -3,8 +3,8 @@
 // - 等頁面載完、瀏覽器空閒時才載入，不擋住文字與圖片顯示
 // - 本機測試（localhost）不載入，避免自己的測試混進數據
 (function () {
-  var GA_ID = '';       // 例：G-XXXXXXXXXX（GA4 → 管理 → 資料串流 → 評估 ID）
-  var CLARITY_ID = '';  // 例：abcd1234ef（Clarity → Settings → Overview → Project ID）
+  var GA_ID = 'G-82F3JY6RQ2';       // 例：G-XXXXXXXXXX（GA4 → 管理 → 資料串流 → 評估 ID）
+  var CLARITY_ID = 'zlrshii95t';  // 例：abcd1234ef（Clarity → Settings → Overview → Project ID）
 
   var host = location.hostname;
   if (host === 'localhost' || host === '127.0.0.1') return;
