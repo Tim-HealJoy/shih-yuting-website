@@ -20,3 +20,11 @@
 
 - 一律繁體中文（台灣用語），先給答案再解釋，不用技術術語。
 - 圖片與照片若 repo 裡沒有，請老闆回電腦再補，不要自己找網路圖片替代。
+
+## 活動教案（/lessons/）
+
+- `lessons/` 底下的 HTML 全部是產生出來的，**不要直接手改**。
+- 改文字、加教案：改 `_tools/lessons_data.py` → 跑 `python3 _tools/build_lessons.py`（會重產總覽頁、每款介紹頁，並更新 sitemap.xml）。
+- 每款教案的封面圖放 `assets/lessons/<slug>.jpg`（1200×630，取自遊戲站該款的 share.png）。
+- 內容只寫遊戲站（games.otshih.com）該教案頁面上寫明的事實，不寫療效。
+- 手機版導覽選單在 `assets/nav.js`，新頁面要在 analytics.js 前載入它。

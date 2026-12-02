@@ -8,3 +8,4 @@ worker.js
 .wrangler
 articles/_pending_cards.html
 CLAUDE.md
+_tools

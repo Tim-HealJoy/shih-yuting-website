@@ -1,0 +1,109 @@
+/* ===========================================================
+   OTshih.com — 活動教案（/lessons/）專用樣式
+   需搭配 /assets/article.css（變數、導覽列、內文排版、FAQ、頁尾）
+   =========================================================== */
+
+/* ---------- 總覽頁 ---------- */
+header.page-head {
+  padding: 72px 0 48px; text-align: center;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
+}
+.page-head h1 { font-family: var(--serif-tc); font-weight: 900; font-size: 42px; line-height: 1.3; margin-bottom: 14px; }
+.page-head p { font-size: 16px; color: rgba(19, 38, 47, 0.72); max-width: 660px; margin: 0 auto; }
+.page-head .head-facts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+.page-head .head-facts span {
+  font-size: 13px; padding: 5px 14px; border-radius: 100px; border: 1px solid var(--line);
+  background: var(--card); color: var(--olive-bark);
+}
+.filter-row { display: flex; gap: 10px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+.filter-btn {
+  padding: 10px 22px; border-radius: 100px; font-size: 14.5px; cursor: pointer; min-height: 44px;
+  border: 1px solid var(--line); background: var(--card); color: var(--jet-black);
+  font-family: inherit; transition: all 0.2s;
+}
+.filter-btn:hover { border-color: var(--olive-bark); color: var(--olive-bark); }
+.filter-btn.active { background: var(--jet-black); color: var(--lavender); border-color: var(--jet-black); }
+
+main.lessons-main { padding: 20px 0 40px; }
+.lesson-group { padding: 44px 0 8px; }
+.lesson-group.is-hidden { display: none; }
+.group-head { margin-bottom: 26px; max-width: 720px; }
+.group-head h2 { font-family: var(--serif-tc); font-weight: 900; font-size: 28px; line-height: 1.4; margin-bottom: 8px; }
+.group-head p { font-size: 15px; color: rgba(19, 38, 47, 0.68); }
+.lessons-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.lesson-card {
+  background: var(--card); border-radius: 4px; overflow: hidden; border: 1px solid var(--line-soft);
+  display: flex; flex-direction: column; transition: all 0.28s;
+}
+.lesson-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(19, 38, 47, 0.1); border-color: var(--olive-bark); }
+.lesson-card.is-hidden { display: none; }
+.lesson-cover { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; background: var(--cream); }
+.lesson-body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.card-tags { display: flex; gap: 7px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-tag {
+  font-size: 11.5px; letter-spacing: 0.04em; padding: 3px 11px; border-radius: 100px;
+  border: 1px solid var(--line); color: var(--olive-bark);
+}
+.card-tag.fmt { background: var(--olive-bark); color: #FFF; border-color: var(--olive-bark); }
+.lesson-title { font-family: var(--serif-tc); font-weight: 900; font-size: 19px; line-height: 1.5; margin-bottom: 10px; }
+.lesson-excerpt { font-size: 14.5px; line-height: 1.75; color: rgba(19, 38, 47, 0.72); margin-bottom: 18px; }
+.lesson-foot { margin-top: auto; font-size: 13.5px; color: var(--olive-bark); font-weight: 500; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+.lesson-foot::after { content: "→"; }
+.lesson-card:hover .lesson-foot { gap: 12px; }
+.lessons-note {
+  max-width: 760px; margin: 48px auto 0; padding: 20px 24px; background: var(--cream);
+  border-left: 3px solid var(--olive-bark); font-size: 14.5px; line-height: 1.85; color: rgba(19, 38, 47, 0.78);
+}
+.lessons-note a { color: var(--olive-bark); text-decoration: underline; font-weight: 500; }
+@media (max-width: 1100px) { .lessons-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  header.page-head { padding: 48px 0 36px; }
+  .page-head h1 { font-size: 30px; }
+  .page-head p { font-size: 15.5px; }
+  .lessons-grid { grid-template-columns: 1fr; gap: 22px; }
+  .group-head h2 { font-size: 24px; }
+  .lesson-group { padding-top: 36px; }
+}
+
+/* ---------- 介紹頁 ---------- */
+.lesson-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px; min-height: 48px;
+  border: 1px solid var(--olive-bark); border-radius: 100px; background: var(--card);
+  color: var(--jet-black); font-size: 15px; transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--olive-bark); color: #FFF; transform: translateY(-2px); }
+.lesson-actions .btn-primary { min-height: 48px; }
+.lesson-hint { font-size: 13px; color: rgba(19, 38, 47, 0.55); margin-top: 14px; }
+.article-head .lesson-actions { margin-top: 4px; }
+
+.prose table.facts { min-width: 0; }
+.prose table.facts th {
+  width: 7.5em; background: var(--cream); color: var(--deep-walnut); font-weight: 700; font-size: 15px;
+  border-bottom: 1px solid var(--line-soft); white-space: nowrap;
+}
+.prose table.facts tr:last-child th { border-bottom: none; }
+.prose table.facts tbody tr:nth-child(even) { background: transparent; }
+
+.lesson-play {
+  margin: 48px 0 0; padding: 34px 30px; background: var(--jet-black); border-radius: 6px; text-align: center;
+}
+.lesson-play h3 { font-family: var(--serif-tc); font-weight: 900; font-size: 22px; color: #FFF; margin: 0 0 8px; }
+.lesson-play p { font-size: 15px; color: rgba(233, 230, 255, 0.78); margin-bottom: 22px; }
+.lesson-play .lesson-actions { justify-content: center; }
+.lesson-play .btn-primary { background: var(--lavender); color: var(--jet-black); }
+.lesson-play .btn-primary:hover { background: #FFF; }
+.lesson-play .btn-ghost { background: transparent; color: var(--lavender); border-color: rgba(233, 230, 255, 0.5); }
+.lesson-play .btn-ghost:hover { background: rgba(233, 230, 255, 0.12); color: #FFF; }
+
+.lesson-disclaimer { font-size: 13.5px; line-height: 1.85; color: rgba(19, 38, 47, 0.58); margin-top: 34px; }
+
+a.related-card { color: inherit; }
+.related-card img { width: calc(100% + 44px); max-width: none; margin: -22px -22px 16px; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 4px 4px 0 0; }
+
+@media (max-width: 700px) {
+  .lesson-actions a { flex: 1 1 100%; justify-content: center; }
+  .prose table.facts th { width: 5.5em; padding: 12px 12px; }
+  .prose table.facts td { padding: 12px 12px; }
+  .lesson-play { padding: 28px 20px; }
+}
