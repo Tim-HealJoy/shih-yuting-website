@@ -107,3 +107,45 @@ a.related-card { color: inherit; }
   .prose table.facts td { padding: 12px 12px; }
   .lesson-play { padding: 28px 20px; }
 }
+
+/* ---------- 目錄版（不連到介紹頁）＋大禮包 ---------- */
+.lesson-card.is-static:hover { transform: none; box-shadow: none; border-color: var(--line-soft); }
+.cover-wrap { position: relative; }
+.gift-badge {
+  position: absolute; left: 12px; top: 12px; font-size: 12.5px; letter-spacing: 0.04em;
+  padding: 4px 12px; border-radius: 100px; background: var(--jet-black); color: var(--lavender);
+}
+.page-head .filter-row .btn-primary { min-height: 48px; }
+
+.gift {
+  margin: 56px 0 0; padding: 44px 40px; background: var(--jet-black); border-radius: 6px; color: #FFF;
+  scroll-margin-top: 96px;
+}
+.gift .eyebrow { color: var(--lavender); }
+.gift h2 { font-family: var(--serif-tc); font-weight: 900; font-size: 30px; line-height: 1.4; color: #FFF; margin: 8px 0 10px; text-wrap: balance; }
+.gift-lede { font-size: 16px; line-height: 1.8; color: rgba(233, 230, 255, 0.82); max-width: 640px; }
+.gift-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 28px 0; padding: 0; }
+.gift-list li { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(233, 230, 255, 0.18); border-radius: 4px; overflow: hidden; }
+.gift-list img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; display: block; }
+.gift-item { padding: 14px 16px 18px; }
+.gift-role { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 100px; background: var(--lavender); color: var(--jet-black); margin-bottom: 8px; }
+.gift-item strong { display: block; font-family: var(--serif-tc); font-weight: 900; font-size: 17.5px; line-height: 1.5; color: #FFF; }
+.gift-item p { font-size: 13.5px; line-height: 1.7; color: rgba(233, 230, 255, 0.72); margin-top: 6px; }
+.gift-form { display: flex; gap: 12px; flex-wrap: wrap; max-width: 560px; }
+.gift-form input {
+  flex: 1 1 240px; min-width: 0; min-height: 52px; padding: 0 20px; border-radius: 100px;
+  border: 1px solid rgba(233, 230, 255, 0.4); background: #FFF; color: var(--jet-black);
+  font-size: 16px; font-family: inherit;
+}
+.gift-form .btn-primary { background: var(--lavender); color: var(--jet-black); min-height: 52px; border: none; cursor: pointer; font-family: inherit; font-size: 15px; }
+.gift-form .btn-primary:hover { background: #FFF; }
+.gift-status { min-height: 1.7em; font-size: 14.5px; color: var(--lavender); margin-top: 12px; }
+.gift-status.is-error { color: #FFB4A8; }
+.gift-note { font-size: 13px; color: rgba(233, 230, 255, 0.6); margin-top: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) {
+  .gift { padding: 32px 22px; }
+  .gift h2 { font-size: 25px; }
+  .gift-list { grid-template-columns: 1fr; }
+  .gift-form .btn-primary { flex: 1 1 100%; justify-content: center; }
+}

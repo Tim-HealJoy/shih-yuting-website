@@ -24,7 +24,9 @@
 ## 活動教案（/lessons/）
 
 - `lessons/` 底下的 HTML 全部是產生出來的，**不要直接手改**。
-- 改文字、加教案：改 `_tools/lessons_data.py` → 跑 `python3 _tools/build_lessons.py`（會重產總覽頁、每款介紹頁，並更新 sitemap.xml）。
+- 改文字、加教案：改 `_tools/lessons_data.py` → 跑 `python3 _tools/build_lessons.py`（會重產目錄頁並更新 sitemap.xml）。
+- **目前是「目錄版」（2026-12-03 老闆決定）**：`/lessons/` 只有一頁，依課堂用途分四類列出教案名稱與一句介紹，**不放任何開始玩／下載連結，也不產生每款教案的介紹頁**；想試用的人留 Email 領三套教案大禮包。分類與大禮包內容在 `lessons_data.py` 最下面的 `CATALOG_GROUPS`、`CATALOG`。沒有老闆同意，不要把 `PUBLISH_DETAIL` 改成 True。
+- 大禮包的留 Email 表單還沒接寄信工具（`GIFT_FORM_READY = False`，送出只會顯示「預覽版」）。**寄信功能接好之前不可以上線這個區塊。**
 - 每款教案的封面圖放 `assets/lessons/<slug>.jpg`（1200×630，取自遊戲站該款的 share.png）。
 - 內容只寫遊戲站（games.otshih.com）該教案頁面上寫明的事實，不寫療效。
 - 手機版導覽選單在 `assets/nav.js`，新頁面要在 analytics.js 前載入它。

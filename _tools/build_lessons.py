@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""產生 /lessons/ 總覽頁與每款教案的介紹頁，並更新 sitemap.xml。
+"""產生 /lessons/ 教案目錄頁，並更新 sitemap.xml。
+
+目前是「目錄版」（lessons_data.py 的 PUBLISH_DETAIL = False）：只產生一頁目錄＋大禮包區塊，
+不產生每款教案的介紹頁，頁面上也沒有任何開始玩／下載的連結。
+PUBLISH_DETAIL 改成 True 會回到「總覽頁＋每款介紹頁」的版本。
 
 用法（在官網資料夾根目錄）：python3 _tools/build_lessons.py
 資料來源：_tools/lessons_data.py（改文字、加教案都改那個檔）
@@ -12,15 +16,17 @@ import html
 import json
 import os
 import re
+import shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from lessons_data import LESSONS, GROUPS, FMT_LABEL  # noqa: E402
+from lessons_data import (LESSONS, GROUPS, FMT_LABEL, CATALOG_GROUPS, CATALOG,  # noqa: E402
+                          PUBLISH_DETAIL, GIFT_FORM_READY, GIFT_TITLE, GIFT_INTRO)
 
 SITE = "https://otshih.com"
-TODAY = "2026-12-02"
-CSS_V = "20261202"
+TODAY = "2026-12-03"
+CSS_V = "20261203"
 AUTHOR = {"@type": "Person", "name": "施昱廷", "url": SITE + "/about/"}
 GROUP_NAME = dict((g[0], g[1]) for g in GROUPS)
 
@@ -322,7 +328,7 @@ def build_detail(lesson):
 
 
 # ------------------------------------------------------------------ 總覽頁
-def build_index():
+def build_index_full():
     title = "活動教案｜長輩認知與懷舊活動教案，免費線上玩與下載｜施昱廷 職能治療師"
     desc = ("職能治療師施昱廷設計的長輩活動教案，共 " + str(len(LESSONS)) + " 套，免費開放：懷舊話題、數字與邏輯、看聽找三大類。"
             "投影帶團體、手機平板一對一，或印成紙本都可以，每套都附玩法與帶領方式。適合據點、日照中心、機構與家屬。")
@@ -421,6 +427,124 @@ def build_index():
         f.write(out)
 
 
+# ------------------------------------------------------------------ 目錄版總覽頁
+def build_catalog():
+    by_slug = dict((x["slug"], x) for x in LESSONS)
+    n = len(CATALOG)
+    gift = [(by_slug[s], c[2]) for s, c in CATALOG.items() if c[2]]
+    order = ["暖身", "主活動", "紙筆收尾"]
+    gift.sort(key=lambda g: order.index(g[1]) if g[1] in order else 9)
+    title = "活動教案目錄｜長輩認知與懷舊活動教案，留 Email 領三套｜施昱廷 職能治療師"
+    desc = ("職能治療師施昱廷設計的長輩活動教案目錄，共 " + str(n) + " 套，依課堂用途分成暖身猜一猜、懷舊聊往事、生活數字、紙筆動腦四類。"
+            "留 Email 可以領三套教案大禮包，剛好湊成一堂課。適合據點、日照中心與機構的活動帶領者。")
+    ld_coll = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "活動教案｜施昱廷 職能治療師",
+        "description": desc,
+        "url": SITE + "/lessons/",
+        "inLanguage": "zh-TW",
+        "author": AUTHOR,
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": n,
+            "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": by_slug[s]["name"]}
+                for i, s in enumerate(CATALOG)
+            ],
+        },
+    }
+    ld_crumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "首頁", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "活動教案", "item": SITE + "/lessons/"},
+        ],
+    }
+    out = head(title, desc, "/lessons/", SITE + "/assets/lessons/guess-the-fruit.jpg", [ld_coll, ld_crumb])
+    out += NAV
+    out += """
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow">Lessons · Activities</span>
+      <h1>活動教案</h1>
+      <p>帶長輩活動用的認知與懷舊教案，照「這堂課想做什麼」分成四類。想先試帶，可以留 Email 領三套教案大禮包。</p>
+      <div class="head-facts"><span>共 %%N%% 套</span><span>四個分類</span><span>大禮包 %%G%% 套</span></div>
+      <div class="filter-row"><a href="#gift" class="btn-primary" data-cta="lesson-gift-jump">領三套教案大禮包</a></div>
+    </div>
+  </header>
+
+  <main class="lessons-main">
+    <div class="container">
+""".replace("%%N%%", str(n)).replace("%%G%%", str(len(gift)))
+    for gid, gname, gdesc in CATALOG_GROUPS:
+        out += ('      <section class="lesson-group" id="' + gid + '">\n        <div class="group-head"><h2>' + e(gname)
+                + "</h2><p>" + e(gdesc) + '</p></div>\n        <div class="lessons-grid">\n')
+        for slug, (cg, abilities, role) in CATALOG.items():
+            if cg != gid:
+                continue
+            x = by_slug[slug]
+            badge = '<span class="gift-badge">大禮包收錄</span>' if role else ""
+            out += ('          <article class="lesson-card is-static">\n'
+                    '            <div class="cover-wrap"><img src="' + img(x) + '" alt="' + e(x["name"])
+                    + '" class="lesson-cover" width="1200" height="630" loading="lazy">' + badge + "</div>\n"
+                    '            <div class="lesson-body">\n'
+                    '              <div class="card-tags">' + fmt_tags(x)
+                    + "".join('<span class="card-tag">' + e(t) + "</span>" for t in abilities) + "</div>\n"
+                    '              <h3 class="lesson-title">' + e(x["name"]) + "</h3>\n"
+                    '              <p class="lesson-excerpt">' + e(x["card"]) + "</p>\n"
+                    "            </div>\n          </article>\n")
+        out += "        </div>\n      </section>\n"
+
+    out += ('\n      <section class="gift" id="gift" aria-labelledby="gift-title">\n'
+            '        <span class="eyebrow">Gift · 3 Lessons</span>\n'
+            '        <h2 id="gift-title">' + e(GIFT_TITLE) + "</h2>\n"
+            '        <p class="gift-lede">' + e(GIFT_INTRO) + "</p>\n"
+            '        <ol class="gift-list">\n')
+    for x, role in gift:
+        out += ('          <li><img src="' + img(x) + '" alt="' + e(x["name"]) + '" width="1200" height="630" loading="lazy">'
+                '<div class="gift-item"><span class="gift-role">' + e(role) + "</span><strong>" + e(x["name"])
+                + "</strong><p>" + e(x["card"]) + "</p></div></li>\n")
+    out += """        </ol>
+        <form class="gift-form" id="gift-form" novalidate>
+          <label for="gift-email" class="visually-hidden">Email</label>
+          <input type="email" id="gift-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          <button type="submit" class="btn-primary" data-cta="lesson-gift-submit">寄給我</button>
+        </form>
+        <p class="gift-status" id="gift-status" role="status" aria-live="polite"></p>
+        <p class="gift-note">Email 只用來寄教案與相關通知，可以隨時取消。</p>
+      </section>
+
+      <p class="lessons-note">這些教案是帶活動用的素材，不是醫療處置，也不能取代評估與治療。想知道我怎麼設計教案，可以讀<a href="/articles/ai-lesson-plan-design/">〈AI 教案怎麼做？帶活動之前，我會先想好這三件事〉</a>。</p>
+    </div>
+  </main>
+"""
+    out += CTA
+    js = """
+    const giftForm = document.getElementById('gift-form');
+    const giftStatus = document.getElementById('gift-status');
+    giftForm.addEventListener('submit', (ev) => {
+      const v = document.getElementById('gift-email').value.trim();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) {
+        ev.preventDefault();
+        giftStatus.textContent = '請輸入正確的 Email。';
+        giftStatus.className = 'gift-status is-error';
+        return;
+      }
+      if (!%%READY%%) {
+        ev.preventDefault();
+        giftStatus.textContent = '預覽版：寄信功能還沒接上，現在不會寄出，也不會存下這個 Email。';
+        giftStatus.className = 'gift-status';
+      }
+    });
+""".replace("%%READY%%", "true" if GIFT_FORM_READY else "false")
+    out += footer(js)
+    os.makedirs(os.path.join(ROOT, "lessons"), exist_ok=True)
+    with open(os.path.join(ROOT, "lessons", "index.html"), "w", encoding="utf-8") as f:
+        f.write(out)
+
+
 # ------------------------------------------------------------------ sitemap
 def update_sitemap():
     p = os.path.join(ROOT, "sitemap.xml")
@@ -431,8 +555,9 @@ def update_sitemap():
         return ("  <url>\n    <loc>" + loc + "</loc>\n    <lastmod>" + TODAY + "</lastmod>\n    <changefreq>" + freq
                 + "</changefreq>\n    <priority>" + prio + "</priority>\n  </url>\n")
     block = entry(SITE + "/lessons/", "0.9", "weekly")
-    for x in LESSONS:
-        block += entry(SITE + path(x), "0.7", "monthly")
+    if PUBLISH_DETAIL:
+        for x in LESSONS:
+            block += entry(SITE + path(x), "0.7", "monthly")
     s = s.replace("</urlset>", block + "</urlset>")
     s = re.sub(r"\n{3,}", "\n\n", s)
     open(p, "w", encoding="utf-8").write(s)
@@ -441,14 +566,26 @@ def update_sitemap():
 def main():
     slugs = [x["slug"] for x in LESSONS]
     assert len(slugs) == len(set(slugs)), "slug 重複"
+    assert set(CATALOG) == set(slugs), "CATALOG 與 LESSONS 的教案不一致"
+    cat_ids = [g[0] for g in CATALOG_GROUPS]
     for x in LESSONS:
         assert os.path.exists(os.path.join(ROOT, "assets", "lessons", x["slug"] + ".jpg")), "缺圖：" + x["slug"]
         assert x["group"] in GROUP_NAME, x["slug"]
+        assert CATALOG[x["slug"]][0] in cat_ids, x["slug"]
         assert len(x["desc"]) <= 160, "描述太長：" + x["slug"] + " " + str(len(x["desc"]))
-        build_detail(x)
-    build_index()
+    if PUBLISH_DETAIL:
+        for x in LESSONS:
+            build_detail(x)
+        build_index_full()
+    else:
+        for slug in slugs:  # 目錄版：把之前產生的介紹頁清掉
+            d = os.path.join(ROOT, "lessons", slug)
+            if os.path.isdir(d):
+                shutil.rmtree(d)
+        build_catalog()
     update_sitemap()
-    print("已產生 /lessons/ 總覽頁＋" + str(len(LESSONS)) + " 個介紹頁，並更新 sitemap.xml")
+    print("已產生 /lessons/ " + ("總覽頁＋" + str(len(LESSONS)) + " 個介紹頁" if PUBLISH_DETAIL else "目錄頁（" + str(len(CATALOG)) + " 套、不含介紹頁）")
+          + "，並更新 sitemap.xml")
 
 
 if __name__ == "__main__":

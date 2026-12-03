@@ -643,3 +643,50 @@ LESSONS = [
         actions=[("開始玩", G + "/speed/")],
     ),
 ]
+
+
+# ====================================================================
+# 目錄版設定（2026-12-03 老闆決定）
+# 官網教案區不放任何「開始玩／下載」連結，只列教案目錄＋留 Email 領大禮包。
+# PUBLISH_DETAIL 改成 True，才會產生每款教案的介紹頁（裡面有開始玩的連結）。
+# ====================================================================
+PUBLISH_DETAIL = False
+
+# 寄信工具接好之後改成 True；False 時表單送出只會顯示「預覽版，不會寄出」。
+GIFT_FORM_READY = False
+
+GIFT_TITLE = "留 Email，領三套教案大禮包"
+GIFT_INTRO = "三套剛好湊成一堂課：開場暖身、主活動、紙筆收尾。留下 Email，我把這三套教案寄給你。"
+
+# 分類＝帶領者「這堂課想做什麼」
+CATALOG_GROUPS = [
+    ("warmup", "暖身猜一猜", "開場用。題目一看就懂，人人答得出來，先把氣氛帶起來。"),
+    ("nostalgia", "懷舊聊往事", "主活動用。從喜酒、老行業、家常菜聊起，讓長輩開口說自己的故事。"),
+    ("numbers", "生活數字", "主活動用。買菜、比價、排順序，用生活裡熟悉的東西動動腦。"),
+    ("paper", "紙筆動腦", "收尾或帶回家用。一張紙、一支筆，自己專心做完一題。"),
+]
+
+# slug: (分類, [活動裡會用到的能力／標籤], 大禮包裡的角色或 None)
+CATALOG = {
+    "guess-the-fruit": ("warmup", ["看圖辨認", "線索推想"], None),
+    "animal-sounds": ("warmup", ["專心聽", "分辨聲音"], None),
+    "guess-the-vegetable": ("warmup", ["看圖辨認", "線索推想"], "暖身"),
+    "which-is-faster": ("warmup", ["比較判斷", "回想生活經驗"], None),
+
+    "taiwan-wedding-customs": ("nostalgia", ["回想往事", "開口分享"], None),
+    "grandma-kitchen": ("nostalgia", ["線索推想", "開口分享"], None),
+    "five-flavors": ("nostalgia", ["二選一判斷", "開口分享"], None),
+    "old-time-jobs": ("nostalgia", ["回想往事", "開口分享"], "主活動"),
+    "taiwan-places-specialties": ("nostalgia", ["看圖辨認", "開口分享"], None),
+    "mid-autumn-festival": ("nostalgia", ["節慶", "數數與排順序"], None),
+
+    "price-guessing": ("numbers", ["價格概念", "比較判斷"], None),
+    "market-counting": ("numbers", ["數數", "比多少"], None),
+    "daily-sequencing": ("numbers", ["排順序", "想清楚步驟"], None),
+
+    "sudoku": ("paper", ["推理", "專心做完一題"], None),
+    "nonogram": ("paper", ["推理", "數數"], None),
+    "symbol-matching-worksheet": ("paper", ["專心對照", "握筆寫字"], None),
+    "number-link": ("paper", ["規劃路線", "握筆畫線"], "紙筆收尾"),
+    "nostalgic-find-it": ("paper", ["找出目標", "持續專心"], None),
+}
