@@ -982,6 +982,86 @@
       .about-stats, .about-more { grid-column: 1 / -1; }
       .about-stat b { font-size: 28px; }
     }
+
+    /* ============ 電腦版排版 v3（Codex 電腦版建議，老闆 12-03：入口區不放標題） ============ */
+    @media (min-width: 1024px) {
+      /* 1 第一屏：對齊全站主欄、縮短留白 */
+      .hero { min-height: 0; padding: clamp(64px, 9svh, 96px) 0 clamp(64px, 9svh, 96px); }
+      .hero .hero-inner { max-width: 1200px; }
+      .hero h1 { max-width: 760px; font-size: clamp(54px, 5vw, 66px); margin-bottom: 24px; }
+      .hero-tag { margin-bottom: 20px; }
+      .hero-intro { max-width: 640px; margin-bottom: 30px; }
+
+      /* 2 三個入口：一排導覽，細直線分欄，不放標題 */
+      #start { padding: 36px 0 40px; border-bottom: 0; }
+      #start .finder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      #start .finder-card { background: transparent; border: 0; border-inline-start: 1px solid var(--line); border-radius: 0; padding: 26px clamp(18px, 2vw, 32px) 24px; }
+      #start .finder-card:first-child { border-inline-start: 0; padding-left: 0; }
+      #start .finder-card:hover, #start .finder-card:focus-visible { background: var(--card); box-shadow: none; transform: none; }
+      #start .finder-card:first-child:hover { padding-left: clamp(18px, 2vw, 32px); }
+      #start .finder-card:focus-visible { outline: 2px solid var(--olive-bark); outline-offset: -2px; }
+      #start .finder-card h3 { font-size: 24px; }
+      #start .finder-card p { margin-bottom: 10px; }
+
+      /* 3 活動現場：靠左標題、照片不套卡框 */
+      #events { padding: 72px 0 78px; }
+      #events .section-header { max-width: 720px; margin: 0 0 26px; text-align: left; }
+      #events .eyebrow { display: none; }
+      #events .events-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+      #events .event-item { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+      #events .event-item img { border-radius: 4px; }
+      #events .event-item figcaption { padding: 10px 0 0; font-size: 15px; }
+
+      /* 4 講課與合作：拿掉框與編號，課名改清單 */
+      #services { padding: 76px 0 80px; }
+      #services .section-header { max-width: 720px; margin: 0 0 30px; text-align: left; }
+      #services .eyebrow, #services .service-no, #services .stage-cat-en { display: none; }
+      #services .services-grid { column-gap: 48px; row-gap: 22px; margin-bottom: 38px; }
+      #services .service-card { padding: 16px 0 0; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+      #services .service-desc { max-width: 33em; font-size: 15px; }
+      #services .topics-grid { gap: 48px; }
+      #services .stage-cat { margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+      #services .stage-featured { display: grid; gap: 0; }
+      #services .stage-featured span { padding: 5px 0; background: transparent; border: 0; font: 400 15px/1.6 var(--sans-tc, sans-serif); }
+      #services .services-cta { margin-top: 26px; text-align: left; }
+
+      /* 5 教案與專欄：卡片細節一致 */
+      #lessons .lesson-grid, #articles .articles-grid { gap: 24px; }
+      #lessons .lesson-card, #articles .article-card { border-radius: 4px; }
+      #lessons .lesson-body, #articles .article-body { padding: 20px 20px 22px; }
+      #lessons .lesson-card p, #articles .article-excerpt { font-size: 15px; line-height: 1.75; }
+      #lessons .lesson-card:hover, #articles .article-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(19, 38, 47, 0.06); }
+      #articles .articles-footer { margin-top: 28px; text-align: left; font-size: 15px; }
+
+      /* 6 段落過渡 */
+      #about { padding: 32px 0; border-bottom: 0; }
+      #about .about-row { gap: 24px; }
+      #lessons { padding-top: 64px; }
+      #articles { padding-bottom: 56px; }
+
+      /* 7 合作媒體：左側小標、右側名單 */
+      #media { padding: 44px 0 48px; }
+      #media > .container { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 3fr); gap: clamp(16px, 2.5vw, 36px); align-items: start; }
+      #media .section-header { margin: 8px 0 0; text-align: left; }
+      #media .section-header h2 { margin: 0; font-size: 28px; }
+      #media .eyebrow { display: none; }
+      #media .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 24px; }
+      #media .media-card { padding: 10px 0 4px; background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; text-align: left; box-shadow: none; }
+      #media a.media-card:hover { transform: none; }
+      #media .media-name { font-size: 17px; }
+      #media .media-role { font-size: 14px; color: #3D4B50; }
+      #media a.media-card .media-name { text-decoration: underline; text-underline-offset: 3px; }
+
+      /* 8 聯絡區：左標題、右按鈕與聯絡方式 */
+      #contact { padding: 76px 0 80px; text-align: left; }
+      #contact > .container { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-areas: "title action" "title links" "sub links"; column-gap: clamp(36px, 6vw, 88px); row-gap: 14px; align-items: start; }
+      #contact .eyebrow { display: none; }
+      #contact .contact-headline { grid-area: title; margin: 0; font-size: clamp(36px, 3.3vw, 46px); }
+      #contact .contact-sub { grid-area: sub; margin: 0; color: #D1D6DB; }
+      #contact .contact-cta { grid-area: action; justify-self: start; margin: 0; padding: 15px 30px; }
+      #contact .contact-links { grid-area: links; justify-content: flex-start; align-items: center; gap: 0 18px; }
+      #contact .contact-link { padding: 6px 0; color: #D1D6DB; }
+    }
   </style>
 </head>
 <body>
@@ -1017,7 +1097,6 @@
   <!-- =================== 從這裡開始：依需求分流 =================== -->
   <section id="start">
     <div class="container">
-      <h2 class="finder-title">你今天想找什麼？<span>Start Here</span></h2>
       <div class="finder-grid">
         <a href="/lessons/" class="finder-card">
           <div class="finder-no">01</div>
