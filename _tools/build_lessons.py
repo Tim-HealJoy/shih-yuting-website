@@ -138,7 +138,7 @@ FOOTER = '''
     });
 %%EXTRA_JS%%  </script>
   <script src="/assets/nav.js?v=20261202" defer></script>
-  <script src="/assets/analytics.js?v=20261130b" defer></script>
+  <script src="/assets/analytics.js?v=20261203a" defer></script>
 </body>
 </html>
 '''
@@ -552,6 +552,7 @@ def build_catalog():
           giftSay(d.state === 'queued' ? '收到了。今天領取的人比較多，信會在明天之內寄到。'
                                        : '寄出了，請到信箱收信。沒看到的話，看一下垃圾信匣。');
           giftForm.reset();
+          window.otTrack && window.otTrack('generate_lead', { method: 'lesson_gift' });
         } else if (d.error === 'invalid_email') {
           giftSay('請輸入正確的 Email。', true);
         } else if (r.status === 429) {
