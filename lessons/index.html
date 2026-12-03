@@ -439,7 +439,7 @@
         const d = await r.json().catch(() => ({}));
         if (r.ok && d.ok) {
           giftSay(d.state === 'queued' ? '收到了。今天領取的人比較多，信會在明天之內寄到。'
-                                       : '寄出了，請到信箱收信。沒看到的話，看一下垃圾信匣。');
+                                       : '寄出了，請到信箱收信。沒看到的話，看一下「促銷內容」分頁或垃圾信匣。');
           giftForm.reset();
           window.otTrack && window.otTrack('generate_lead', { method: 'lesson_gift' });
         } else if (d.error === 'invalid_email') {
