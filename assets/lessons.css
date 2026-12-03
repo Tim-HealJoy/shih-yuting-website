@@ -139,6 +139,7 @@ a.related-card { color: inherit; }
 }
 .gift-form .btn-primary { background: var(--lavender); color: var(--jet-black); min-height: 52px; border: none; cursor: pointer; font-family: inherit; font-size: 15px; }
 .gift-form .btn-primary:hover { background: #FFF; }
+.gift-form .btn-primary:disabled { opacity: 0.6; cursor: default; }
 .gift-status { min-height: 1.7em; font-size: 14.5px; color: var(--lavender); margin-top: 12px; }
 .gift-status.is-error { color: #FFB4A8; }
 .gift-note { font-size: 13px; color: rgba(233, 230, 255, 0.6); margin-top: 2px; }

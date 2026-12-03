@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from lessons_data import (LESSONS, GROUPS, FMT_LABEL, CATALOG_GROUPS, CATALOG,  # noqa: E402
-                          PUBLISH_DETAIL, GIFT_FORM_READY, GIFT_TITLE, GIFT_INTRO)
+                          PUBLISH_DETAIL, GIFT_API, GIFT_TITLE, GIFT_INTRO)
 
 SITE = "https://otshih.com"
 TODAY = "2026-12-03"
@@ -507,38 +507,65 @@ def build_catalog():
                 '<div class="gift-item"><span class="gift-role">' + e(role) + "</span><strong>" + e(x["name"])
                 + "</strong><p>" + e(x["card"]) + "</p></div></li>\n")
     out += """        </ol>
-        <form class="gift-form" id="gift-form" novalidate>
+        <form class="gift-form" id="gift-form" novalidate data-api="%%API%%">
           <label for="gift-email" class="visually-hidden">Email</label>
           <input type="email" id="gift-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          <input type="text" id="gift-website" name="website" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <button type="submit" class="btn-primary" data-cta="lesson-gift-submit">寄給我</button>
         </form>
         <p class="gift-status" id="gift-status" role="status" aria-live="polite"></p>
-        <p class="gift-note">Email 只用來寄教案與相關通知，可以隨時取消。</p>
+        <p class="gift-note">Email 只用來寄這三套教案，以及之後新教案上架、開課的通知。每封信最下面都有取消連結，隨時可以取消。</p>
       </section>
 
       <p class="lessons-note">這些教案是帶活動用的素材，不是醫療處置，也不能取代評估與治療。想知道我怎麼設計教案，可以讀<a href="/articles/ai-lesson-plan-design/">〈AI 教案怎麼做？帶活動之前，我會先想好這三件事〉</a>。</p>
     </div>
   </main>
-"""
+""".replace("%%API%%", e(GIFT_API))
     out += CTA
     js = """
     const giftForm = document.getElementById('gift-form');
     const giftStatus = document.getElementById('gift-status');
-    giftForm.addEventListener('submit', (ev) => {
+    const giftBtn = giftForm.querySelector('button');
+    let giftApi = giftForm.dataset.api || '';
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const o = new URLSearchParams(location.search).get('giftapi');
+      if (o && /^http:\\/\\/(localhost|127\\.0\\.0\\.1):\\d+$/.test(o)) giftApi = o;
+    }
+    function giftSay(msg, isError) {
+      giftStatus.textContent = msg;
+      giftStatus.className = 'gift-status' + (isError ? ' is-error' : '');
+    }
+    giftForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
       const v = document.getElementById('gift-email').value.trim();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) {
-        ev.preventDefault();
-        giftStatus.textContent = '請輸入正確的 Email。';
-        giftStatus.className = 'gift-status is-error';
-        return;
-      }
-      if (!%%READY%%) {
-        ev.preventDefault();
-        giftStatus.textContent = '預覽版：寄信功能還沒接上，現在不會寄出，也不會存下這個 Email。';
-        giftStatus.className = 'gift-status';
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) { giftSay('請輸入正確的 Email。', true); return; }
+      if (!giftApi) { giftSay('預覽版：寄信功能還沒接上，現在不會寄出，也不會存下這個 Email。'); return; }
+      giftBtn.disabled = true; giftBtn.textContent = '寄送中…'; giftSay('');
+      try {
+        const r = await fetch(giftApi + '/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: v, website: document.getElementById('gift-website').value, source: 'lessons' }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) {
+          giftSay(d.state === 'queued' ? '收到了。今天領取的人比較多，信會在明天之內寄到。'
+                                       : '寄出了，請到信箱收信。沒看到的話，看一下垃圾信匣。');
+          giftForm.reset();
+        } else if (d.error === 'invalid_email') {
+          giftSay('請輸入正確的 Email。', true);
+        } else if (r.status === 429) {
+          giftSay('操作太頻繁了，請晚一點再試。', true);
+        } else {
+          throw new Error('server');
+        }
+      } catch (err) {
+        giftSay('現在寄不出去，請晚一點再試，或到粉專留言給我。', true);
+      } finally {
+        giftBtn.disabled = false; giftBtn.textContent = '寄給我';
       }
     });
-""".replace("%%READY%%", "true" if GIFT_FORM_READY else "false")
+"""
     out += footer(js)
     os.makedirs(os.path.join(ROOT, "lessons"), exist_ok=True)
     with open(os.path.join(ROOT, "lessons", "index.html"), "w", encoding="utf-8") as f:
