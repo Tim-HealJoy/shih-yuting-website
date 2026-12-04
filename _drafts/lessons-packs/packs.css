@@ -149,7 +149,7 @@
 @media (max-width: 1023px) {
   .pk-grid, .pk-grid.three, .pk-why { grid-template-columns: repeat(2, 1fr); }
   .pk-steps { grid-template-columns: 1fr; }
-  .pk-detail-grid { grid-template-columns: 1fr; }
+  .pk-detail-grid { grid-template-columns: minmax(0, 1fr); }
   .pk-side { position: static; }
   .pk-side .pk-cover { display: none; }
   .pk-mobile-cover { display: block; }
