@@ -222,3 +222,4 @@
   .pk-all { padding: 24px 20px; }
   .pk-classes, .pk-include { grid-template-columns: minmax(0, 1fr); }
 }
+.pk-demo ol li { list-style: decimal; margin-bottom: 4px; }
