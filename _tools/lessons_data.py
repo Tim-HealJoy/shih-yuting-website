@@ -654,7 +654,7 @@ PUBLISH_DETAIL = False
 
 # 寄信小系統（lesson-gift Worker）的網址。空字串＝還沒接上，表單送出只會顯示「預覽版，不會寄出」。
 # 上線後填 "https://gift.otshih.com"（結尾不要斜線）。
-GIFT_API = ""
+GIFT_API = "https://gift.otshih.com"
 
 GIFT_TITLE = "留 Email，領三套教案大禮包"
 GIFT_INTRO = "三套剛好湊成一堂課：開場暖身、主活動、紙筆收尾。留下 Email，我把這三套教案寄給你。"
