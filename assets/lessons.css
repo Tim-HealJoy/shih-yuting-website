@@ -1,3 +1,5 @@
+/* 教案頁的重點色＝芥末黃（文字用深一階的 --c-lesson-ink，色塊用 --c-lesson）。2026-12-05 三色導覽 */
+:root { --olive-bark: var(--c-lesson-ink); }
 /* ===========================================================
    OTshih.com — 活動教案（/lessons/）專用樣式
    需搭配 /assets/article.css（變數、導覽列、內文排版、FAQ、頁尾）

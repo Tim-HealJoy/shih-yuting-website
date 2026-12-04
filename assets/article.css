@@ -4,7 +4,11 @@
    =========================================================== */
 :root {
   --jet-black: #13262F;
-  --olive-bark: #73683B;
+  --olive-bark: #1F7A72; /* 2026-12-05 起：重點色改青綠（原橄欖棕 #73683B） */
+  /* 三色導覽（2026-12-05 老闆選定 B）：樂齡認知活動＝芥末黃、復能訓練／專欄＝青綠、找講師＝柿子橘 */
+  --c-lesson: #D99A1E; --c-lesson-ink: #8F6208; --c-lesson-bg: #FBF0D2;
+  --c-article: #1F7A72; --c-article-bg: #EAF4F2;
+  --c-course: #BA4A17; --c-course-bg: #FBE7DC;
   --deep-walnut: #583E23;
   --khaki-beige: #B0A084;
   --lavender: #E9E6FF;
@@ -50,8 +54,8 @@ nav.topbar .container { display: flex; align-items: center; justify-content: spa
 .nav-links a:hover::after { width: 100%; }
 .nav-links a.active { color: var(--olive-bark); font-weight: 500; }
 .nav-links a.active::after { width: 100%; }
-.nav-cta { padding: 10px 22px; background: var(--jet-black); color: var(--lavender); font-size: 14px; border-radius: 100px; transition: all 0.2s; }
-.nav-cta:hover { background: var(--olive-bark); transform: translateY(-1px); }
+.nav-cta { padding: 10px 22px; background: var(--c-course); color: var(--lavender); font-size: 14px; border-radius: 100px; transition: all 0.2s; }
+.nav-cta:hover { background: #9C3D12; transform: translateY(-1px); }
 @media (max-width: 880px) { .nav-links { display: none; } }
 
 .eyebrow {

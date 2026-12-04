@@ -111,7 +111,11 @@
     :root {
       /* Brand palette (per CIS v1.3) */
       --jet-black: #13262F;
-      --olive-bark: #73683B;
+      --olive-bark: #1F7A72;     /* 2026-12-05 起：全站重點色改青綠（原橄欖棕 #73683B） */
+      /* 三色導覽（2026-12-05 老闆選定 B）：樂齡認知活動＝芥末黃、復能訓練／專欄＝青綠、找講師＝柿子橘 */
+      --c-lesson: #D99A1E; --c-lesson-ink: #8F6208; --c-lesson-bg: #FBF0D2;
+      --c-article: #1F7A72; --c-article-bg: #EAF4F2;
+      --c-course: #BA4A17; --c-course-bg: #FBE7DC;
       --deep-walnut: #583E23;
       --khaki-beige: #B0A084;
       --lavender: #E9E6FF;       /* 退居點綴，僅用於 hover / tag */
@@ -1083,6 +1087,32 @@
       .hero-paths a { padding: 24px 0; }
       .hero-paths strong { font-size: 24px; }
     }
+
+    /* ============ 三色導覽（2026-12-05 老闆選定 B）：三個入口各一個顏色，往下對應的區塊用同一個顏色 ============ */
+    .hero h1 em { color: var(--c-course); }
+    .hero-paths a { position: relative; padding-left: 22px; }
+    .hero-paths a::before { content: ""; position: absolute; left: 0; top: 20px; bottom: 20px; width: 6px; border-radius: 3px; background: var(--pc); }
+    .hero-paths a:nth-child(1) { --pc: var(--c-lesson); }
+    .hero-paths a:nth-child(2) { --pc: var(--c-article); }
+    .hero-paths a:nth-child(3) { --pc: var(--c-course); }
+    .hero-paths i { color: var(--pc); }
+    .hero-paths a:hover { padding-left: 28px; }
+    .section-header h2::before { content: ""; display: block; width: 48px; height: 6px; border-radius: 3px; background: var(--sc, var(--c-article)); margin: 0 0 18px; }
+    .section-header:not(.left) h2::before { margin-left: auto; margin-right: auto; }
+    @media (min-width: 1024px) { #services .section-header h2::before, #media .section-header h2::before, #events .section-header h2::before { margin-left: 0; } }
+    #lessons { --sc: var(--c-lesson); background: var(--c-lesson-bg); }
+    #articles { --sc: var(--c-article); }
+    #services { --sc: var(--c-course); }
+    #media { --sc: var(--c-article); background: var(--c-article-bg); }
+    #events { --sc: var(--c-lesson); }
+    .gift-strip .gift-go { background: var(--c-lesson); color: var(--jet-black); font-weight: 500; }
+    .gift-strip.light { border-color: rgba(217, 154, 30, 0.5); }
+    .gift-strip.light .gift-go { background: transparent; }
+    #services .text-link, #services .service-no, #services .stage-cat h3 { color: var(--c-course); }
+    #services .text-link { border-color: var(--c-course); }
+    .nav-cta { background: var(--c-course); }
+    .nav-cta:hover { background: #9C3D12; }
+    .contact-cta { background: var(--c-course); color: #fff; border-color: var(--c-course); }
   </style>
 </head>
 <body>

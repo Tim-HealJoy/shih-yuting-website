@@ -236,3 +236,8 @@
   .pk-gift-btn { flex: 1 1 100%; }
   .pk-all-cta { flex-wrap: wrap; }
 }
+
+/* 三色導覽（2026-12-05）：教案頁標題上方的芥末黃色條，和首頁「活動教案」區同一個顏色 */
+.pk-hero h1::before, .pk-head h2::before, .pk-answer h2::before, .pk-block h2::before {
+  content: ""; display: block; width: 48px; height: 6px; border-radius: 3px; background: var(--c-lesson); margin: 0 0 16px;
+}

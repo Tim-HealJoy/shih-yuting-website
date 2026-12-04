@@ -28,7 +28,7 @@ from lessons_data import (LESSONS, GROUPS, FMT_LABEL, CATALOG_GROUPS, CATALOG,  
 
 SITE = "https://otshih.com"
 TODAY = "2026-12-04"
-CSS_V = "20261204c"
+CSS_V = "20261205a"
 AUTHOR = {"@type": "Person", "name": "施昱廷", "url": SITE + "/about/"}
 GROUP_NAME = dict((g[0], g[1]) for g in GROUPS)
 
@@ -76,7 +76,7 @@ def head(title, desc, path, image, extra_ld, extra_css=()):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/article.css?v=20261111">
+  <link rel="stylesheet" href="/assets/article.css?v=20261205a">
   <link rel="stylesheet" href="/assets/lessons.css?v=%%CSSV%%">
 
 '''

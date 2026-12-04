@@ -32,3 +32,18 @@
 - 每款教案的封面圖放 `assets/lessons/<slug>.jpg`（1200×630，取自遊戲站該款的 share.png）。
 - 內容只寫遊戲站（games.otshih.com）該教案頁面上寫明的事實，不寫療效。
 - 手機版導覽選單在 `assets/nav.js`，新頁面要在 analytics.js 前載入它。
+
+## 配色：三色導覽（2026-12-05 老闆選定）
+
+- 底色（米白）與字色（墨黑 `#13262F`）不變；原本的橄欖棕 `#73683B` 不再當重點色。
+- 三個入口各一個顏色，對應的區塊與頁面用同一個顏色：
+
+| 入口 | 顏色 | 變數 | 用在哪 |
+|---|---|---|---|
+| 樂齡認知活動 | 芥末黃 `#D99A1E`（文字用深一階 `#8F6208`，淡底 `#FBF0D2`） | `--c-lesson`、`--c-lesson-ink`、`--c-lesson-bg` | 首頁活動教案區、`/lessons/` 全部頁面 |
+| 復能訓練 | 青綠 `#1F7A72`（淡底 `#EAF4F2`） | `--c-article`、`--c-article-bg` | 首頁專欄文章區、`/articles/` 全部頁面、`/about/`；也是全站預設重點色 |
+| 找講師 | 柿子橘 `#BA4A17`（淡底 `#FBE7DC`） | `--c-course`、`--c-course-bg` | 首頁講課與合作區、`/courses/`、每一頁右上角「邀約合作」按鈕 |
+
+- 做法：各頁原本都用 `--olive-bark` 當重點色，所以只改這個變數的值——首頁與 `assets/article.css` 設成青綠、`assets/lessons.css` 設成芥末黃深色、`courses/index.html` 設成柿子橘、`about/index.html` 設成青綠。新增元件時用 `var(--olive-bark)` 或上表的變數，不要寫死色碼。
+- 芥末黃 `#D99A1E` 只能當色塊或按鈕底色（配墨黑字），不能當文字色（對比不夠）；小字用 `#8F6208`。
+- 改了 `assets/*.css` 要換版本號：專欄頁的 `article.css?v=` 是寫在每篇文章的 HTML 裡，教案頁的在 `_tools/build_lessons.py`（`CSS_V` 與 `head()`）。
