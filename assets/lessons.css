@@ -150,3 +150,34 @@ a.related-card { color: inherit; }
   .gift-list { grid-template-columns: 1fr; }
   .gift-form .btn-primary { flex: 1 1 100%; justify-content: center; }
 }
+
+/* ---------- 主題教案包：即將上線（2026-12-04） ---------- */
+.page-head .head-facts .soon-chip {
+  font-size: 13px; padding: 5px 14px; border-radius: 100px; border: 1px solid var(--olive-bark);
+  background: var(--olive-bark); color: #FFF;
+}
+.packs-soon {
+  margin: 56px 0 0; padding: 44px 40px; background: var(--cream); border: 1px solid var(--line-soft);
+  border-radius: 6px; scroll-margin-top: 96px;
+}
+.packs-soon h2 { font-family: var(--serif-tc); font-weight: 900; font-size: 30px; line-height: 1.4; margin: 8px 0 10px; text-wrap: balance; }
+.packs-lede { font-size: 16px; line-height: 1.8; color: rgba(19, 38, 47, 0.78); max-width: 680px; }
+.pack-includes { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 26px 0 30px; padding: 0; }
+.pack-includes li { font-size: 13.5px; line-height: 1.7; color: rgba(19, 38, 47, 0.7); padding-left: 14px; border-left: 3px solid var(--olive-bark); }
+.pack-includes strong { display: block; font-size: 15.5px; color: var(--jet-black); }
+.pack-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 0; padding: 0; }
+.pack-card { position: relative; background: var(--card); border: 1px solid var(--line-soft); border-radius: 4px; padding: 22px 22px 24px; }
+.pack-badge { display: inline-block; font-size: 12px; padding: 2px 10px; border-radius: 100px; background: var(--jet-black); color: var(--lavender); margin-bottom: 12px; }
+.pack-name { font-family: var(--serif-tc); font-weight: 900; font-size: 22px; line-height: 1.45; margin-bottom: 8px; }
+.pack-name span { display: block; font-size: 15px; font-weight: 700; color: var(--olive-bark); }
+.pack-card p { font-size: 14.5px; line-height: 1.75; color: rgba(19, 38, 47, 0.72); }
+.packs-cta { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 30px; }
+.packs-cta .btn-primary { min-height: 48px; }
+.packs-cta span { font-size: 14px; color: rgba(19, 38, 47, 0.68); }
+@media (max-width: 1100px) { .pack-list { grid-template-columns: repeat(2, 1fr); } .pack-includes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 700px) {
+  .packs-soon { padding: 32px 22px; }
+  .packs-soon h2 { font-size: 25px; }
+  .pack-list, .pack-includes { grid-template-columns: 1fr; }
+  .packs-cta .btn-primary { flex: 1 1 100%; justify-content: center; }
+}
