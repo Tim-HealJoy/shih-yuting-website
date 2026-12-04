@@ -237,352 +237,6 @@
       transform: translateY(-1px);
     }
     @media (max-width: 880px) { .nav-links { display: none; } }
-
-    /* ============ Hero ============ */
-    .hero {
-      padding: 80px 0 110px;
-      background: linear-gradient(180deg, var(--cream) 0%, var(--paper) 100%);
-    }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 70px;
-      align-items: center;
-    }
-    .hero-tag {
-      display: inline-block;
-      font-family: var(--sans-en);
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      color: var(--olive-bark);
-      padding: 8px 18px;
-      border: 1px solid var(--olive-bark);
-      border-radius: 100px;
-      margin-bottom: 28px;
-    }
-    .hero h1 {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 54px;
-      line-height: 1.28;
-      letter-spacing: -0.01em;
-      margin-bottom: 28px;
-    }
-    .hero h1 em {
-      font-style: normal;
-      color: var(--olive-bark);
-      position: relative;
-    }
-    .hero .subtitle {
-      font-family: var(--sans-tc);
-      font-weight: 300;
-      font-size: 20px;
-      line-height: 1.6;
-      color: rgba(19, 38, 47, 0.72);
-      margin-bottom: 44px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 18px 36px;
-      background: var(--jet-black);
-      color: var(--lavender);
-      font-size: 16px;
-      border-radius: 100px;
-      transition: all 0.25s ease;
-    }
-    .btn-primary:hover {
-      background: var(--olive-bark);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(115, 104, 59, 0.3);
-    }
-    .btn-primary::after {
-      content: "→";
-      transition: transform 0.2s;
-    }
-    .btn-primary:hover::after { transform: translateX(4px); }
-    .hero-photo {
-      position: relative;
-    }
-    .hero-photo img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border-radius: 6px;
-      position: relative;
-      z-index: 2;
-    }
-    .hero-photo::before {
-      content: "";
-      position: absolute;
-      inset: 24px -24px -24px 24px;
-      border: 1px solid var(--olive-bark);
-      border-radius: 6px;
-      z-index: 1;
-    }
-    @media (max-width: 880px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-      .hero h1 { font-size: 36px; }
-      .hero .subtitle { font-size: 17px; }
-    }
-
-    /* ============ About ============ */
-    #about { background: var(--paper); }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .about-photo img {
-      width: 100%;
-      aspect-ratio: 3/4;
-      object-fit: cover;
-      border-radius: 6px;
-    }
-    .about-text h2 {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 40px;
-      line-height: 1.3;
-      margin-bottom: 10px;
-    }
-    .about-role {
-      font-family: var(--sans-en);
-      font-weight: 300;
-      font-size: 13px;
-      letter-spacing: 0.18em;
-      color: var(--olive-bark);
-      text-transform: uppercase;
-      margin-bottom: 32px;
-      padding-bottom: 28px;
-      border-bottom: 1px solid var(--khaki-beige);
-    }
-    .about-text p {
-      font-size: 16px;
-      line-height: 1.9;
-      color: rgba(19, 38, 47, 0.85);
-      margin-bottom: 18px;
-    }
-    .about-text p:last-child { margin-bottom: 0; }
-    @media (max-width: 880px) {
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .about-text h2 { font-size: 32px; }
-    }
-
-    /* ============ Services ============ */
-    #services {
-      background: var(--cream);
-      border-top: 1px solid var(--line-soft);
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .section-header { text-align: center; max-width: 640px; margin: 0 auto 64px; }
-    .section-header h2 {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 40px;
-      line-height: 1.3;
-      margin-bottom: 12px;
-    }
-    .section-header p {
-      font-size: 16px;
-      color: rgba(19, 38, 47, 0.7);
-      line-height: 1.7;
-    }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-    .service-card {
-      background: var(--card);
-      padding: 44px 40px;
-      border-radius: 4px;
-      transition: all 0.3s;
-      border: 1px solid var(--line-soft);
-    }
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(19, 38, 47, 0.08);
-      border-color: var(--olive-bark);
-    }
-    .service-no {
-      font-family: var(--mono);
-      font-weight: 500;
-      font-size: 14px;
-      color: var(--olive-bark);
-      letter-spacing: 0.06em;
-      margin-bottom: 6px;
-    }
-    .service-tag {
-      font-family: var(--sans-en);
-      font-weight: 300;
-      font-size: 11px;
-      letter-spacing: 0.25em;
-      color: var(--khaki-beige);
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .service-title {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 26px;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-    .service-desc {
-      font-size: 15px;
-      line-height: 1.85;
-      color: rgba(19, 38, 47, 0.78);
-    }
-    @media (max-width: 880px) {
-      .services-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ============ Topics（可邀約主題）============ */
-    #topics { background: var(--paper); }
-    .stage-group { max-width: 940px; margin: 0 auto 42px; }
-    .stage-group:last-of-type { margin-bottom: 0; }
-    .stage-cat {
-      display: flex;
-      align-items: baseline;
-      gap: 16px;
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--jet-black);
-    }
-    .stage-cat h3 {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 21px;
-      margin: 0;
-    }
-    .stage-cat .stage-cat-en {
-      font-family: var(--sans-en);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--khaki-beige);
-    }
-    .stage-featured {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .stage-featured span {
-      font-family: var(--serif-tc);
-      font-weight: 600;
-      font-size: 16px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 10px 18px;
-    }
-    .stage-featured span em {
-      font-style: normal;
-      font-family: var(--sans-en);
-      font-size: 12px;
-      color: var(--olive-bark);
-      margin-left: 8px;
-    }
-    .stage-more {
-      font-size: 13.5px;
-      color: rgba(19, 38, 47, 0.55);
-      line-height: 1.8;
-    }
-
-    /* ============ Stats ============ */
-    #stats {
-      background: var(--jet-black);
-      color: var(--lavender);
-      padding: 110px 0;
-    }
-    #stats .section-header h2 { color: var(--lavender); }
-    #stats .section-header p { color: rgba(233, 230, 255, 0.65); }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 48px;
-      margin-top: 16px;
-    }
-    .stat-item {
-      text-align: center;
-      padding: 0 16px;
-    }
-    .stat-number {
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 84px;
-      line-height: 1;
-      color: var(--olive-bark);
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-    .stat-label {
-      font-family: var(--serif-tc);
-      font-weight: 600;
-      font-size: 19px;
-      color: var(--lavender);
-      margin-bottom: 8px;
-    }
-    .stat-sub {
-      font-size: 13px;
-      color: rgba(233, 230, 255, 0.55);
-      line-height: 1.5;
-    }
-    @media (max-width: 880px) {
-      .stats-grid { grid-template-columns: 1fr; gap: 40px; }
-      .stat-number { font-size: 60px; }
-    }
-
-    /* ============ Media ============ */
-    #media {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line-soft);
-    }
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-    .media-card {
-      background: var(--card);
-      padding: 32px 28px 30px;
-      border-radius: 4px;
-      border: 1px solid var(--line-soft);
-      transition: all 0.22s;
-      display: block;
-    }
-    .media-card:hover {
-      border-color: var(--olive-bark);
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(19, 38, 47, 0.06);
-    }
-    .media-name {
-      font-family: var(--serif-tc);
-      font-weight: 900;
-      font-size: 18px;
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-    .media-role {
-      font-size: 13px;
-      color: rgba(19, 38, 47, 0.65);
-      line-height: 1.55;
-    }
-    .media-arrow {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--olive-bark);
-      font-size: 14px;
-    }
-    @media (max-width: 880px) {
-      .media-grid { grid-template-columns: 1fr; }
-    }
-
     /* ============ Articles ============ */
     #articles {
       background: var(--cream);
@@ -687,77 +341,6 @@
     @media (max-width: 700px) {
       .articles-grid { grid-template-columns: 1fr; }
     }
-
-    /* ============ Events Carousel ============ */
-    #events {
-      background: var(--paper);
-      overflow: hidden;
-    }
-    .carousel { position: relative; }
-    .carousel-track {
-      display: flex;
-      gap: 24px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      padding: 12px 4px 32px;
-      scroll-behavior: smooth;
-    }
-    .carousel-track::-webkit-scrollbar { display: none; }
-    .event-slide {
-      flex: 0 0 calc((100% - 48px) / 3);
-      scroll-snap-align: start;
-      background: var(--card);
-      border: 1px solid var(--line-soft);
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(19, 38, 47, 0.06);
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .event-slide:hover { transform: translateY(-3px); }
-    .event-slide img {
-      width: 100%;
-      aspect-ratio: 4/3;
-      object-fit: cover;
-    }
-    .event-caption {
-      padding: 18px 22px 22px;
-      font-size: 14px;
-      color: rgba(19, 38, 47, 0.78);
-      line-height: 1.6;
-    }
-    .carousel-controls {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-top: 12px;
-    }
-    .carousel-btn {
-      width: 50px;
-      height: 50px;
-      border-radius: 100px;
-      background: var(--card);
-      color: var(--jet-black);
-      border: 1px solid var(--khaki-beige);
-      font-size: 16px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-    }
-    .carousel-btn:hover {
-      background: var(--jet-black);
-      color: var(--lavender);
-      border-color: var(--jet-black);
-      transform: translateY(-1px);
-    }
-    @media (max-width: 1100px) {
-      .event-slide { flex-basis: calc((100% - 24px) / 2); }
-    }
-    @media (max-width: 700px) {
-      .event-slide { flex-basis: calc(100% - 8px); }
-    }
-
     /* ============ Contact ============ */
     #contact {
       background: var(--jet-black);
@@ -854,6 +437,479 @@
     @media (max-width: 700px) {
       .footer-grid { justify-content: center; }
     }
+
+
+
+    /* ============ Section header（共用） ============ */
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 52px; }
+    .section-header h2 {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 38px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      font-size: 16px;
+      color: rgba(19, 38, 47, 0.7);
+      line-height: 1.7;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--olive-bark);
+      font-weight: 500;
+      border-bottom: 1px solid var(--olive-bark);
+      padding-bottom: 2px;
+    }
+
+    /* ============ Hero：內容當主角 ============ */
+    .hero {
+      padding: 64px 0 80px;
+      background: linear-gradient(180deg, #F4EFE3 0%, var(--paper) 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-family: var(--sans-en);
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--olive-bark);
+      padding: 8px 18px;
+      border: 1px solid var(--olive-bark);
+      border-radius: 100px;
+      margin-bottom: 26px;
+    }
+    .hero h1 {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: normal; color: var(--olive-bark); }
+    .hero .subtitle {
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.7;
+      color: rgba(19, 38, 47, 0.75);
+      max-width: 30em;
+    }
+
+    /* 右側：教案封面拼貼（實物，不放人像） */
+    .hero-collage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+    }
+    .hero-collage a {
+      position: absolute;
+      width: 70%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 36px rgba(19, 38, 47, 0.14);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero-collage a:hover { box-shadow: 0 24px 44px rgba(19, 38, 47, 0.2); z-index: 5; }
+    .hero-collage img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .hero-collage .c1 { top: 0; left: 0; transform: rotate(-3deg); z-index: 1; }
+    .hero-collage .c2 { top: 20%; right: 0; transform: rotate(2.5deg); z-index: 2; }
+    .hero-collage .c3 { bottom: 0; left: 10%; transform: rotate(-0.8deg); z-index: 3; }
+    .hero-collage .c1:hover { transform: rotate(-3deg) translateY(-4px); }
+    .hero-collage .c2:hover { transform: rotate(2.5deg) translateY(-4px); }
+    .hero-collage .c3:hover { transform: rotate(-0.8deg) translateY(-4px); }
+    .collage-note {
+      position: absolute;
+      right: 2%;
+      bottom: 4%;
+      z-index: 6;
+      background: var(--jet-black);
+      color: #F4EFE3;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.04em;
+    }
+
+    /* 三張入口卡 */
+    .finder-title {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 22px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .finder-title span {
+      font-family: var(--sans-en);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: var(--khaki-beige);
+      text-transform: uppercase;
+    }
+    .finder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .finder-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 26px 26px 22px;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .finder-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--olive-bark);
+      box-shadow: 0 18px 36px rgba(19, 38, 47, 0.08);
+    }
+    .finder-no {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--olive-bark);
+      margin-bottom: 8px;
+    }
+    .finder-card h3 {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .finder-card p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(19, 38, 47, 0.72);
+      margin-bottom: 18px;
+    }
+    .finder-go {
+      margin-top: auto;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--olive-bark);
+      display: inline-flex;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+    .finder-card:hover .finder-go { gap: 12px; }
+    .finder-go::after { content: "→"; }
+
+    @media (max-width: 880px) {
+      .hero { padding: 40px 0 56px; }
+      /* 手機：入口卡排在教案拼貼前面，第一屏就看得到 */
+      .hero .container { display: flex; flex-direction: column; }
+      .hero-grid { display: contents; }
+      .hero-text { order: 1; margin-bottom: 32px; }
+      .finder-title { order: 2; }
+      .finder-grid { order: 3; }
+      .hero-collage { order: 4; margin-top: 40px; max-width: 520px; }
+      .hero h1 { font-size: 34px; }
+      .hero .subtitle { font-size: 16.5px; }
+      .finder-grid { grid-template-columns: 1fr; gap: 14px; }
+      .finder-card { padding: 22px 22px 18px; }
+      .finder-card h3 { font-size: 21px; }
+    }
+
+    /* ============ 關於（縮成一列） ============ */
+    #about {
+      background: var(--paper);
+      padding: 44px 0;
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .about-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .about-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      border: 2px solid var(--khaki-beige);
+    }
+    .about-intro h2 {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .about-intro p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgba(19, 38, 47, 0.78);
+    }
+    .about-stats { display: flex; gap: 28px; }
+    .about-stat { text-align: center; }
+    .about-stat b {
+      display: block;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 34px;
+      line-height: 1.1;
+      color: var(--olive-bark);
+      letter-spacing: -0.02em;
+    }
+    .about-stat span { font-size: 13px; color: rgba(19, 38, 47, 0.65); }
+    .about-more { white-space: nowrap; }
+    @media (max-width: 1000px) {
+      .about-row { grid-template-columns: auto 1fr; gap: 20px 24px; }
+      .about-stats { grid-column: 1 / -1; justify-content: flex-start; }
+      .about-more { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 560px) {
+      .about-row { grid-template-columns: 1fr; justify-items: start; }
+      .about-avatar { width: 76px; height: 76px; }
+    }
+
+    /* ============ 活動教案 ============ */
+    #lessons { background: var(--cream); padding: 90px 0; }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .lesson-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--olive-bark);
+      box-shadow: 0 18px 36px rgba(19, 38, 47, 0.08);
+    }
+    .lesson-card img { width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; }
+    .lesson-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+    .lesson-use {
+      align-self: flex-start;
+      font-size: 12px;
+      color: var(--olive-bark);
+      border: 1px solid var(--olive-bark);
+      border-radius: 100px;
+      padding: 2px 10px;
+      margin-bottom: 10px;
+    }
+    .lesson-card h3 {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+    .lesson-card p {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(19, 38, 47, 0.74);
+      margin-bottom: 14px;
+    }
+    .lesson-go { margin-top: auto; font-size: 14px; font-weight: 500; color: var(--olive-bark); }
+    .lesson-go::after { content: " →"; }
+    .gift-strip {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--jet-black);
+      color: #F4EFE3;
+      border-radius: 6px;
+      padding: 24px 32px;
+      transition: background 0.25s;
+    }
+    .gift-strip:hover { background: #1c3440; }
+    .gift-strip strong {
+      font-family: var(--serif-tc);
+      font-weight: 900;
+      font-size: 21px;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .gift-strip small { font-size: 14px; color: rgba(244, 239, 227, 0.7); }
+    .gift-strip .gift-go {
+      flex: none;
+      background: var(--olive-bark);
+      padding: 12px 24px;
+      border-radius: 100px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+    @media (max-width: 1100px) { .lesson-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) {
+      #lessons { padding: 64px 0; }
+      .lesson-grid { grid-template-columns: 1fr; }
+      .gift-strip { flex-direction: column; align-items: flex-start; padding: 22px; }
+    }
+
+    /* ============ 講課與合作（服務＋主題合併） ============ */
+    #services {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .service-card {
+      background: var(--card);
+      padding: 28px 30px;
+      border-radius: 4px;
+      border: 1px solid var(--line-soft);
+    }
+    .service-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    .service-no { font-family: var(--mono); font-size: 13px; color: var(--olive-bark); }
+    .service-title { font-family: var(--serif-tc); font-weight: 900; font-size: 21px; line-height: 1.35; }
+    .service-desc { font-size: 14.5px; line-height: 1.8; color: rgba(19, 38, 47, 0.76); }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+    }
+    .stage-cat {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--jet-black);
+    }
+    .stage-cat h3 { font-family: var(--serif-tc); font-weight: 900; font-size: 19px; }
+    .stage-cat .stage-cat-en {
+      font-family: var(--sans-en);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--khaki-beige);
+    }
+    .stage-featured { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .stage-featured span {
+      font-family: var(--serif-tc);
+      font-weight: 600;
+      font-size: 14.5px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 7px 13px;
+    }
+    .stage-more { font-size: 13px; color: rgba(19, 38, 47, 0.58); line-height: 1.8; }
+    .services-cta { text-align: center; margin-top: 44px; }
+    @media (max-width: 880px) {
+      .services-grid, .topics-grid { grid-template-columns: 1fr; }
+      .topics-grid { gap: 32px; }
+      .service-card { padding: 22px 22px; }
+    }
+
+    /* ============ 合作媒體（精簡） ============ */
+    #media { background: var(--cream); padding: 72px 0; border-bottom: 1px solid var(--line-soft); }
+    #media .section-header { margin-bottom: 36px; }
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+    .media-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 4px;
+      padding: 18px 16px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    a.media-card:hover { border-color: var(--olive-bark); transform: translateY(-2px); }
+    .media-name { font-family: var(--serif-tc); font-weight: 900; font-size: 15.5px; line-height: 1.4; margin-bottom: 4px; }
+    .media-role { font-size: 12.5px; color: rgba(19, 38, 47, 0.62); line-height: 1.5; }
+    a.media-card .media-role::after { content: " →"; color: var(--olive-bark); }
+    @media (max-width: 1100px) { .media-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 600px) { .media-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ============ 活動現場（3 張靜態） ============ */
+    #events { background: var(--paper); }
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .event-item {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .event-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .event-item figcaption {
+      padding: 14px 18px 16px;
+      font-size: 14px;
+      color: rgba(19, 38, 47, 0.78);
+      line-height: 1.6;
+    }
+    @media (max-width: 880px) { .events-grid { grid-template-columns: 1fr; gap: 18px; } }
+
+    @media (max-width: 600px) {
+      section { padding: 64px 0; }
+      .container { padding: 0 20px; }
+      .section-header { margin-bottom: 36px; }
+      .section-header h2 { font-size: 30px; }
+    }
+
+
+    /* ============ 第一屏：極簡大字（B）＋從這裡開始（A 入口卡） ============ */
+    .hero {
+      min-height: calc(100vh - 90px);
+      min-height: calc(100svh - 90px);
+      display: flex;
+      align-items: center;
+      padding: 96px 0 112px;
+      background: linear-gradient(180deg, #F4EFE3 0%, var(--paper) 100%);
+    }
+    .hero-inner { width: 100%; max-width: 880px; }
+    .hero h1 { font-size: clamp(38px, 5vw, 66px); line-height: 1.22; margin-bottom: 36px; }
+    .hero h1 .nw { white-space: nowrap; }
+    .hero-intro {
+      font-size: 19px; font-weight: 300; line-height: 1.9;
+      color: rgba(19, 38, 47, 0.75); max-width: 640px; margin-bottom: 48px;
+    }
+    .hero-intro strong { font-weight: 500; color: var(--jet-black); }
+    .hero-start {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 18px 36px; background: var(--jet-black); color: var(--lavender);
+      font-size: 16px; border-radius: 100px; transition: all 0.25s ease;
+    }
+    .hero-start:hover { background: var(--olive-bark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(115, 104, 59, 0.3); }
+    #start { background: var(--paper); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+    #start { padding: 96px 0 104px; scroll-margin-top: 80px; }
+    #start .finder-title { margin-top: 0; font-size: clamp(26px, 3vw, 36px); margin-bottom: 28px; }
+    @media (max-width: 880px) {
+      .hero { min-height: auto; padding: 64px 0 80px; }
+      .hero h1 { font-size: 36px; margin-bottom: 26px; }
+      .hero-intro { font-size: 16.5px; margin-bottom: 36px; }
+      #start { padding: 64px 0 72px; }
+    }
   </style>
 </head>
 <body>
@@ -876,182 +932,114 @@
     </div>
   </nav>
 
-  <!-- =================== HERO =================== -->
+  <!-- =================== HERO：內容當主角 =================== -->
   <section class="hero">
+    <div class="container hero-inner">
+      <span class="hero-tag">Occupational Therapist</span>
+      <h1>用<em>職能治療師</em><span class="nw">的眼睛，</span><br>看懂生活</h1>
+      <p class="hero-intro">我是施昱廷，<strong>職能治療師、長照課程講師</strong>。<br>累積 <strong>800+ 場</strong>企業、學界、醫療與社福授課，在長照現場陪伴 <strong>200+ 個家庭</strong>，把復能帶進每一個家、每一場培訓。</p>
+      <a href="#start" class="btn-primary hero-start">第一次來？從這裡開始 ↓</a>
+    </div>
+  </section>
+
+  <!-- =================== 從這裡開始：依需求分流 =================== -->
+  <section id="start">
     <div class="container">
-      <div class="hero-grid">
-        <div class="hero-text">
-          <span class="hero-tag">Occupational Therapist</span>
-          <h1>用<em>職能治療師</em>的眼睛，<br>看懂生活</h1>
-          <p class="subtitle">把復能，帶進每一個家、每一場培訓</p>
-          <a href="#contact" class="btn-primary">邀約合作</a>
-        </div>
-        <div class="hero-photo">
-          <img src="assets/hero.jpg" alt="施昱廷 — 職能治療師" loading="eager">
-        </div>
+      <h2 class="finder-title">你今天想找什麼？<span>Start Here</span></h2>
+      <div class="finder-grid">
+        <a href="/lessons/" class="finder-card">
+          <div class="finder-no">01</div>
+          <h3>樂齡認知活動</h3>
+          <p>認知與懷舊活動教案，依課堂用途分四類。</p>
+          <span class="finder-go">看活動教案</span>
+        </a>
+        <a href="/articles/" class="finder-card">
+          <div class="finder-no">02</div>
+          <h3>復能訓練</h3>
+          <p>防跌、如廁、睡眠、中風後生活，在家就能做的方法。</p>
+          <span class="finder-go">看專欄文章</span>
+        </a>
+        <a href="/courses/" class="finder-card">
+          <div class="finder-no">03</div>
+          <h3>找講師</h3>
+          <p>長照繼續教育與企業講座，可依單位需求調整。</p>
+          <span class="finder-go">看課程邀約</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- =================== ABOUT =================== -->
+  <!-- =================== ABOUT（縮成一列） =================== -->
   <section id="about">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-photo">
-          <img src="assets/about.jpg" alt="施昱廷 — 職能治療師白袍形象">
-        </div>
-        <div class="about-text">
-          <span class="eyebrow">About</span>
+      <div class="about-row">
+        <img class="about-avatar" src="/assets/about.jpg" alt="施昱廷 — 職能治療師" width="88" height="88" loading="lazy">
+        <div class="about-intro">
           <h2>嗨，我是施昱廷</h2>
-          <p class="about-role">職能治療師 × 高齡友善住宅顧問 × 培訓講師</p>
-          <p>從臨床走到家裡、從家裡走到課堂。我是一位職能治療師，我相信「職能」發生在每一個人的生活裡。</p>
-          <p>職能治療師的價值，不是讓人變得更依賴專業，而是看見人的可能性，把復能的智慧帶進日常生活、培訓現場、與住宅設計裡。讓人可以透過調整環境或是工作模式來發揮最大潛能。</p>
-          <p>至今累積 800 場以上企業、學界、醫療、社福、政府單位授課實戰，是台灣第一位取得美國 LSVT-BIG 國際巴金森氏症介入認證的職能治療師。亦為漢聲廣播電台高齡節目合作主持人、聯合報 Wacare 遠距健康駐站專家。現在則身兼健悅管理顧問技術總監、台北市職能治療師公會理事。</p>
-          <p style="margin-top: 28px;"><a href="/about/" style="display: inline-flex; align-items: center; gap: 8px; color: var(--olive-bark); font-weight: 500; border-bottom: 1px solid var(--olive-bark); padding-bottom: 2px;">完整認識昱廷 — 理念、資歷、走過的講台 →</a></p>
+          <p>職能治療師、長照課程講師、高齡友善住宅顧問。<br>從臨床走到家裡、從家裡走到課堂，把復能的方法帶進日常生活。<br>台灣第一位取得美國 LSVT-BIG 國際巴金森氏症介入認證的職能治療師。</p>
         </div>
+        <div class="about-stats">
+          <div class="about-stat"><b>800+</b><span>場授課</span></div>
+          <div class="about-stat"><b>200+</b><span>個家庭</span></div>
+        </div>
+        <a href="/about/" class="text-link about-more">認識昱廷 →</a>
       </div>
     </div>
   </section>
 
-  <!-- =================== SERVICES =================== -->
-  <section id="services">
+  <!-- =================== 活動教案 =================== -->
+  <section id="lessons">
     <div class="container">
       <div class="section-header">
-        <span class="eyebrow">Services</span>
-        <h2>服務項目</h2>
-        <p>從演講、培訓、復能宅顧問到跨域專案合作，以職能治療師的視角介入每一個讓人能繼續變好的環節。</p>
+        <span class="eyebrow">Activity Lessons</span>
+        <h2>活動教案</h2>
+        <p>帶樂齡認知活動時用得上的懷舊與動腦教案，依課堂用途分成四類。</p>
       </div>
-      <div class="services-grid">
-        <div class="service-card">
-          <div class="service-no">01</div>
-          <div class="service-tag">Keynote</div>
-          <h3 class="service-title">演講邀約</h3>
-          <p class="service-desc">為企業、學校、機構提供高齡照護、復能、正念主題演講。曾與輝達、亞馬遜、星宇航空、台鐵、故宮博物院等單位合作。</p>
-        </div>
-        <div class="service-card">
-          <div class="service-no">02</div>
-          <div class="service-tag">Training</div>
-          <h3 class="service-title">培訓課程</h3>
-          <p class="service-desc">客製化長照、職場、銀髮族培訓方案。從失智症溝通、高齡遊戲化教學、特殊族群神經復健，到企業正念減壓，依需求設計實戰課程。</p>
-        </div>
-        <div class="service-card">
-          <div class="service-no">03</div>
-          <div class="service-tag">Consulting</div>
-          <h3 class="service-title">復能宅顧問</h3>
-          <p class="service-desc">銜接「醫院 → 家」之間的關鍵空缺。從術後康養住宅、高齡友善住宅、到康復中途旅館，以職能治療師的視角介入空間規劃與服務設計，協助建商、社宅、家庭，讓住宅本身成為復能的工具 — 不只是無障礙，而是主動讓人變強。</p>
-        </div>
-        <div class="service-card">
-          <div class="service-no">04</div>
-          <div class="service-tag">Collaboration</div>
-          <h3 class="service-title">高齡跨領域專案合作</h3>
-          <p class="service-desc">與政府部會、文化機構、品牌商、媒體建立跨域高齡專案。曾與國立故宮博物院共同開發「國寶動動操」、衛福部預防延緩照護師資、漢聲廣播高齡節目主持、聯合報 Wacare 駐站專家，協助組織把高齡議題轉譯為可落地、可傳播的內容方案。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================== TOPICS =================== -->
-  <section id="topics">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Topics · Courses</span>
-        <h2>可邀約的演講主題</h2>
-        <p>每個主題都來自現場實戰，可依單位屬性與需求客製調整。</p>
-      </div>
-
-      <div class="stage-group">
-        <div class="stage-cat"><h3>企業與公部門講座</h3><span class="stage-cat-en">Corporate Talks</span></div>
-        <div class="stage-featured">
-          <span>職場正念溝通力<em>心理減壓</em></span>
-          <span>職場正念壓力情緒調適<em>心理減壓</em></span>
-          <span>久坐就腰痛，怎麼坐最正確<em>痠痛自救</em></span>
-          <span>頭怎麼傾，身體怎麼緊<em>痠痛自救</em></span>
-          <span>提升工作效率的睡眠超技法<em>腦科學與生產力</em></span>
-          <span>拒絕大腦初老症：日本職能治療在用的強效記憶法<em>腦科學與生產力</em></span>
-        </div>
-      </div>
-
-      <div class="stage-group">
-        <div class="stage-cat"><h3>長照人員繼續教育課程</h3><span class="stage-cat-en">Continuing Education</span></div>
-        <div class="stage-featured">
-          <span>長照 3.0 擴大 PAC：居家復能<em>政策 × 復能</em></span>
-          <span>巴金森氏症與中風患者復能<em>臨床 × 復能</em></span>
-          <span>肌肉骨骼痠痛大補帖<em>職業健康</em></span>
-          <span>舒適照顧轉移位技巧<em>照顧實作</em></span>
-          <span>正念減壓溝通技巧<em>溝通 × 身心</em></span>
-          <span>高齡者居家陪伴活動設計<em>活動設計 × AI</em></span>
-        </div>
-        <p class="stage-more">每門 3 小時，依長照人員繼續教育積分規定設計，可單門開設或組合為系列進修；社區據點、家庭照顧者版本亦可調整。</p>
-        <p style="margin-top: 28px;"><a href="/courses/" style="display: inline-flex; align-items: center; gap: 8px; color: var(--olive-bark); font-weight: 500; border-bottom: 1px solid var(--olive-bark); padding-bottom: 2px;">查看完整課程大綱與邀約方式 →</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================== STATS =================== -->
-  <section id="stats">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow" style="color: var(--khaki-beige);">By the Numbers</span>
-        <h2>累積</h2>
-        <p>不只是場次，更是 800 場現場與 200 個家庭裡的真實對話。</p>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-item">
-          <div class="stat-number">800+</div>
-          <div class="stat-label">場授課實戰</div>
-          <div class="stat-sub">企業 / 學界 / 醫療 / 社福 / 政府</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">200+</div>
-          <div class="stat-label">個家庭</div>
-          <div class="stat-sub">長照現場服務經驗</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-number">1</div>
-          <div class="stat-label">台灣第一位</div>
-          <div class="stat-sub">取得美國 LSVT-BIG 巴金森國際認證 OT</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =================== MEDIA =================== -->
-  <section id="media">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Media · Collaborations</span>
-        <h2>合作媒體</h2>
-        <p>從廣播主持、雜誌專欄、文化機構共創，到品牌商業合作。</p>
-      </div>
-      <div class="media-grid">
-        <a href="https://audio.voh.com.tw/tw/Playback/ugC_Playback.aspx?PID=162&D=20250406" target="_blank" rel="noopener" class="media-card">
-          <div class="media-name">漢聲廣播電台</div>
-          <div class="media-role">高齡節目協同主持人</div>
-          <span class="media-arrow">→</span>
+      <div class="lesson-grid">
+        <a href="/lessons/#warmup" class="lesson-card">
+          <img src="/assets/lessons/animal-sounds.jpg" alt="猜猜我是誰？動物叫聲猜猜看" width="1200" height="630" loading="lazy">
+          <div class="lesson-body">
+            <span class="lesson-use">開場</span>
+            <h3>暖身猜一猜</h3>
+            <p>開場用。題目一看就懂，人人答得出來，先把氣氛帶起來。</p>
+            <span class="lesson-go">看這一類</span>
+          </div>
         </a>
-        <a href="https://www.wacare.live/expert-card/4733013613950/06325390223849/zh-TW?ActivityType=forum" target="_blank" rel="noopener" class="media-card">
-          <div class="media-name">Wacare / 聯合報</div>
-          <div class="media-role">遠距健康駐站專家</div>
-          <span class="media-arrow">→</span>
+        <a href="/lessons/#nostalgia" class="lesson-card">
+          <img src="/assets/lessons/taiwan-wedding-customs.jpg" alt="台灣婚俗巡禮：吃喜酒，話當年" width="1200" height="630" loading="lazy">
+          <div class="lesson-body">
+            <span class="lesson-use">主活動</span>
+            <h3>懷舊聊往事</h3>
+            <p>主活動用。從喜酒、老行業、家常菜聊起，讓長輩開口說自己的故事。</p>
+            <span class="lesson-go">看這一類</span>
+          </div>
         </a>
-        <div class="media-card">
-          <div class="media-name">國立故宮博物院</div>
-          <div class="media-role">國寶動動操共同開發</div>
-        </div>
-        <div class="media-card">
-          <div class="media-name">包大人 / 凱思品牌</div>
-          <div class="media-role">30 週年品牌記者會</div>
-        </div>
-        <div class="media-card">
-          <div class="media-name">元氣網</div>
-          <div class="media-role">預防失智衛教專欄</div>
-        </div>
-        <a href="https://ankemedia.com/author/yutingshi" target="_blank" rel="noopener" class="media-card">
-          <div class="media-name">安可人生雜誌</div>
-          <div class="media-role">專欄文章</div>
-          <span class="media-arrow">→</span>
+        <a href="/lessons/#numbers" class="lesson-card">
+          <img src="/assets/lessons/market-counting.jpg" alt="菜市場數一數" width="1200" height="630" loading="lazy">
+          <div class="lesson-body">
+            <span class="lesson-use">主活動</span>
+            <h3>生活數字</h3>
+            <p>主活動用。買菜、比價、排順序，用生活裡熟悉的東西動動腦。</p>
+            <span class="lesson-go">看這一類</span>
+          </div>
+        </a>
+        <a href="/lessons/#paper" class="lesson-card">
+          <img src="/assets/lessons/sudoku.jpg" alt="數獨大挑戰" width="1200" height="630" loading="lazy">
+          <div class="lesson-body">
+            <span class="lesson-use">收尾／帶回家</span>
+            <h3>紙筆動腦</h3>
+            <p>收尾或帶回家用。一張紙、一支筆，自己專心做完一題。</p>
+            <span class="lesson-go">看這一類</span>
+          </div>
         </a>
       </div>
+      <a href="/lessons/#gift" class="gift-strip">
+        <div>
+          <strong>留 Email，領三套教案大禮包</strong>
+          <small>暖身、主活動、紙筆收尾各一套，一堂活動從頭帶到尾。</small>
+        </div>
+        <span class="gift-go">留 Email 領取 →</span>
+      </a>
     </div>
   </section>
 
@@ -1065,7 +1053,7 @@
       </div>
       <div class="articles-grid">
         <a href="/articles/elder-sleep-four-tips/" class="article-card">
-          <img src="assets/articles/sleep-cover.jpg" alt="長輩睡不好？四個有實證、在家就能做的助眠方法" class="article-cover" loading="lazy">
+          <img src="/assets/articles/sleep-cover.jpg" alt="長輩睡不好？四個有實證、在家就能做的助眠方法" class="article-cover" loading="lazy">
           <div class="article-body">
             <div class="article-meta">
               <span>給家屬</span>
@@ -1078,7 +1066,7 @@
           </div>
         </a>
         <a href="/articles/toilet-training-at-home/" class="article-card">
-          <img src="assets/articles/toilet-c-cover.jpg" alt="讓一半長輩脫下尿布的，不是神藥——是每兩小時的一句話" class="article-cover" loading="lazy">
+          <img src="/assets/articles/toilet-c-cover.jpg" alt="讓一半長輩脫下尿布的，不是神藥——是每兩小時的一句話" class="article-cover" loading="lazy">
           <div class="article-body">
             <div class="article-meta">
               <span>給家屬</span>
@@ -1091,7 +1079,7 @@
           </div>
         </a>
         <a href="/articles/single-leg-stand-fall-risk/" class="article-card">
-          <img src="assets/articles/01-balance-test.jpg" alt="單腳站立能撐幾秒？一分鐘測出長輩的跌倒風險" class="article-cover" loading="lazy">
+          <img src="/assets/articles/01-balance-test.jpg" alt="單腳站立能撐幾秒？一分鐘測出長輩的跌倒風險" class="article-cover" loading="lazy">
           <div class="article-body">
             <div class="article-meta">
               <span>給家屬</span>
@@ -1108,76 +1096,123 @@
     </div>
   </section>
 
-  <!-- =================== EVENTS CAROUSEL =================== -->
+  <!-- =================== 講課與合作（服務＋主題） =================== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Services · Topics</span>
+        <h2>講課與合作</h2>
+        <p>從演講、培訓、復能宅顧問到跨域專案合作，每個主題都來自現場實戰，可依單位屬性與需求調整。</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-head"><span class="service-no">01</span><h3 class="service-title">演講邀約</h3></div>
+          <p class="service-desc">為企業、學校、機構提供高齡照護、復能、正念主題演講。曾與輝達、亞馬遜、星宇航空、台鐵、故宮博物院等單位合作。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-head"><span class="service-no">02</span><h3 class="service-title">培訓課程</h3></div>
+          <p class="service-desc">客製化長照、職場、銀髮族培訓方案。從失智症溝通、高齡遊戲化教學、特殊族群神經復健，到企業正念減壓，依需求設計實戰課程。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-head"><span class="service-no">03</span><h3 class="service-title">復能宅顧問</h3></div>
+          <p class="service-desc">銜接「醫院 → 家」之間的關鍵空缺。從術後康養住宅、高齡友善住宅到康復中途旅館，以職能治療師的視角介入空間規劃與服務設計，協助建商、社宅、家庭，讓住宅本身成為復能的工具。</p>
+        </div>
+        <div class="service-card">
+          <div class="service-head"><span class="service-no">04</span><h3 class="service-title">高齡跨領域專案合作</h3></div>
+          <p class="service-desc">與政府部會、文化機構、品牌商、媒體建立跨域高齡專案。曾與國立故宮博物院共同開發「國寶動動操」、擔任衛福部預防延緩照護師資，協助組織把高齡議題轉譯為可落地、可傳播的內容方案。</p>
+        </div>
+      </div>
+
+      <div class="topics-grid">
+        <div class="stage-group">
+          <div class="stage-cat"><h3>企業與公部門講座</h3><span class="stage-cat-en">Corporate Talks</span></div>
+          <div class="stage-featured">
+            <span>職場正念溝通力</span>
+            <span>職場正念壓力情緒調適</span>
+            <span>久坐就腰痛，怎麼坐最正確</span>
+            <span>頭怎麼傾，身體怎麼緊</span>
+            <span>提升工作效率的睡眠超技法</span>
+            <span>拒絕大腦初老症：日本職能治療在用的強效記憶法</span>
+          </div>
+        </div>
+        <div class="stage-group">
+          <div class="stage-cat"><h3>長照人員繼續教育課程</h3><span class="stage-cat-en">Continuing Education</span></div>
+          <div class="stage-featured">
+            <span>長照 3.0 擴大 PAC：居家復能</span>
+            <span>巴金森氏症與中風患者復能</span>
+            <span>肌肉骨骼痠痛大補帖</span>
+            <span>舒適照顧轉移位技巧</span>
+            <span>正念減壓溝通技巧</span>
+            <span>高齡者居家陪伴活動設計</span>
+          </div>
+          <p class="stage-more">每門 3 小時，依長照人員繼續教育積分規定設計，可單門開設或組合為系列進修；社區據點、家庭照顧者版本亦可調整。</p>
+        </div>
+      </div>
+      <div class="services-cta"><a href="/courses/" class="text-link">查看完整課程大綱與邀約方式 →</a></div>
+    </div>
+  </section>
+
+  <!-- =================== MEDIA =================== -->
+  <section id="media">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Media · Collaborations</span>
+        <h2>合作媒體</h2>
+      </div>
+      <div class="media-grid">
+        <a href="https://audio.voh.com.tw/tw/Playback/ugC_Playback.aspx?PID=162&D=20250406" target="_blank" rel="noopener" class="media-card">
+          <div class="media-name">漢聲廣播電台</div>
+          <div class="media-role">高齡節目協同主持人</div>
+        </a>
+        <a href="https://www.wacare.live/expert-card/4733013613950/06325390223849/zh-TW?ActivityType=forum" target="_blank" rel="noopener" class="media-card">
+          <div class="media-name">Wacare / 聯合報</div>
+          <div class="media-role">遠距健康駐站專家</div>
+        </a>
+        <div class="media-card">
+          <div class="media-name">國立故宮博物院</div>
+          <div class="media-role">國寶動動操共同開發</div>
+        </div>
+        <div class="media-card">
+          <div class="media-name">包大人 / 凱思品牌</div>
+          <div class="media-role">30 週年品牌記者會</div>
+        </div>
+        <div class="media-card">
+          <div class="media-name">元氣網</div>
+          <div class="media-role">預防失智衛教專欄</div>
+        </div>
+        <a href="https://ankemedia.com/author/yutingshi" target="_blank" rel="noopener" class="media-card">
+          <div class="media-name">安可人生雜誌</div>
+          <div class="media-role">專欄文章</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== EVENTS（3 張靜態） =================== -->
   <section id="events">
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">Events · On Site</span>
         <h2>活動現場</h2>
-        <p>從企業會議室、大學講堂、社區據點到品牌記者會 — 800 場現場的一部分。</p>
+        <p>800 場現場的一部分 — 主角是一起動起來的長輩與學員。</p>
       </div>
-      <div class="carousel">
-        <div class="carousel-track" id="carouselTrack">
-          <div class="event-slide">
-            <img src="assets/events/11-daai.jpg" alt="大愛電視採訪 — 居家復能服務">
-            <div class="event-caption">大愛電視採訪｜把復能帶進家裡</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/12-baodaren-pr.jpg" alt="包大人 30 週年品牌記者會">
-            <div class="event-caption">包大人 30 週年品牌記者會</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/13-corporate-lounge.jpg" alt="企業講座 — 職場健康促進">
-            <div class="event-caption">企業講座｜職場健康促進</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/01-baodaren.jpg" alt="與包大人 30 週年合作">
-            <div class="event-caption">與包大人 30 週年合作｜提拉密舒健康操示範</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/02-npm.jpg" alt="國立故宮博物院">
-            <div class="event-caption">國立故宮博物院｜國寶動動操跨域開發</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/03-cgu.jpg" alt="長庚大學業界講師">
-            <div class="event-caption">長庚大學業界講師專題</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/04-corporate.jpg" alt="企業客座講師">
-            <div class="event-caption">企業客座講師｜職場健康衛教</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/05-zentangle.jpg" alt="國寶動動操禪繞畫">
-            <div class="event-caption">國寶動動操｜文化 × 復能設計</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/06-transfer-1.jpg" alt="長照人員培訓">
-            <div class="event-caption">長照人員培訓｜翻身移位實戰</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/07-transfer-2.jpg" alt="長照人員培訓分組演練">
-            <div class="event-caption">長照人員培訓｜分組演練</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/08-classroom.jpg" alt="課程現場">
-            <div class="event-caption">課程現場</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/09-classroom-2.jpg" alt="課程現場">
-            <div class="event-caption">課程現場</div>
-          </div>
-          <div class="event-slide">
-            <img src="assets/events/10-classroom-3.jpg" alt="課程現場">
-            <div class="event-caption">課程現場</div>
-          </div>
-        </div>
-        <div class="carousel-controls">
-          <button class="carousel-btn" id="prevBtn" aria-label="上一張">←</button>
-          <button class="carousel-btn" id="nextBtn" aria-label="下一張">→</button>
-        </div>
+      <div class="events-grid">
+        <figure class="event-item">
+          <img src="/assets/events/14-community-chair-exercise.jpg" alt="社區長輩坐在椅子上一起舉手做運動" width="1200" height="900" loading="lazy">
+          <figcaption>社區長輩課程｜坐著也能動起來</figcaption>
+        </figure>
+        <figure class="event-item">
+          <img src="/assets/events/15-number-tile-game.jpg" alt="長輩圍著桌子玩數字牌桌遊，一起比讚" width="1200" height="900" loading="lazy">
+          <figcaption>認知桌遊課程｜數字牌一起動腦</figcaption>
+        </figure>
+        <figure class="event-item">
+          <img src="/assets/events/16-npm-worksheet.jpg" alt="長輩在課堂上專心寫學習單" width="1200" height="900" loading="lazy">
+          <figcaption>國立故宮博物院課程｜專心寫學習單</figcaption>
+        </figure>
       </div>
     </div>
   </section>
+
 
   <!-- =================== CONTACT =================== -->
   <section id="contact">
@@ -1220,37 +1255,7 @@
     window.addEventListener('scroll', () => {
       if (window.scrollY > 12) nav.classList.add('scrolled');
       else nav.classList.remove('scrolled');
-    });
-
-    // Scrollspy — highlight the nav item of the section currently in view
-    const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
-    const spySections = spyLinks
-      .map(a => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-    function updateSpy() {
-      const probe = window.scrollY + nav.offsetHeight + 90;
-      let current = null;
-      for (const sec of spySections) {
-        if (sec.offsetTop <= probe) current = sec;
-      }
-      spyLinks.forEach(a => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
-    }
-    window.addEventListener('scroll', updateSpy, { passive: true });
-    updateSpy();
-
-    // Carousel controls
-    const track = document.getElementById('carouselTrack');
-    const prev = document.getElementById('prevBtn');
-    const next = document.getElementById('nextBtn');
-    const getStep = () => {
-      const slide = track.querySelector('.event-slide');
-      if (!slide) return 320;
-      const style = getComputedStyle(track);
-      const gap = parseInt(style.gap, 10) || 24;
-      return slide.getBoundingClientRect().width + gap;
-    };
-    prev.addEventListener('click', () => track.scrollBy({ left: -getStep(), behavior: 'smooth' }));
-    next.addEventListener('click', () => track.scrollBy({ left: getStep(), behavior: 'smooth' }));
+    }, { passive: true });
 
     // Smooth scroll for anchor links (account for sticky nav)
     document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -1270,6 +1275,6 @@
   </script>
   <script src="/assets/contact.js" defer></script>
   <script src="/assets/nav.js?v=20261202" defer></script>
-  <script src="/assets/analytics.js?v=20261130b" defer></script>
+  <script src="/assets/analytics.js?v=20261203a" defer></script>
 </body>
 </html>
