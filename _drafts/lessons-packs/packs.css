@@ -164,3 +164,10 @@
   .pk-tabs { top: 56px; }
   .pk-hero { padding-top: 32px; }
 }
+.pk-pain li { list-style: disc; }
+.pk-mobile-cta { display: none; }
+@media (max-width: 1023px) {
+  .pk-mobile-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; gap: 10px; align-items: center; justify-content: space-between; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--jet-black); color: var(--paper); font-size: 14px; }
+  .pk-mobile-cta a { background: #E8B04B; color: var(--jet-black); font-weight: 700; padding: 10px 16px; border-radius: 100px; white-space: nowrap; }
+  body:has(.pk-mobile-cta) footer { padding-bottom: 80px; }
+}
