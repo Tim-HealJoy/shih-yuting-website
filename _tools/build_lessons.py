@@ -364,7 +364,7 @@ def build_index_full():
     <div class="container">
       <span class="eyebrow">Lessons · Activities</span>
       <h1>活動教案</h1>
-      <p>帶長輩活動用的認知與懷舊教案。投影到大螢幕帶團體、用手機平板一對一陪玩，或印出來用紙筆寫，都可以。</p>
+      <p>帶樂齡認知活動用的懷舊與動腦教案。投影到大螢幕帶團體、用手機平板一對一陪玩，或印出來用紙筆寫，都可以。</p>
       <div class="head-facts"><span>共 %%N%% 套</span><span>免費開放</span><span>不用註冊</span></div>
       <div class="filter-row" role="group" aria-label="依使用方式篩選">
         <button class="filter-btn active" data-filter="all" aria-pressed="true">全部</button>
@@ -469,7 +469,7 @@ def build_catalog():
     <div class="container">
       <span class="eyebrow">Lessons · Activities</span>
       <h1>活動教案</h1>
-      <p>帶長輩活動用的認知與懷舊教案，照「這堂課想做什麼」分成四類。想先試帶，可以留 Email 領三套教案大禮包。</p>
+      <p>帶樂齡認知活動用的懷舊與動腦教案，照「這堂課想做什麼」分成四類。想先試帶，可以留 Email 領三套教案大禮包。</p>
       <div class="head-facts"><span>共 %%N%% 套</span><span>四個分類</span><span>大禮包 %%G%% 套</span></div>
       <div class="filter-row"><a href="#gift" class="btn-primary" data-cta="lesson-gift-jump">領三套教案大禮包</a></div>
     </div>
