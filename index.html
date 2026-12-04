@@ -1067,19 +1067,21 @@
       #contact .contact-link { padding: 6px 0; color: #D1D6DB; }
     }
 
-    /* ============ 第一屏重排（12-04）：拿掉英文標籤後，右側放三個數字、與標題並排 ============ */
-    .hero-facts { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; border-top: 1px solid var(--line); }
-    .hero-facts li { padding: 16px 0 0; }
-    .hero-facts b { display: block; font-family: var(--serif-tc); font-weight: 900; font-size: 30px; line-height: 1.1; color: var(--jet-black, #13262F); }
-    .hero-facts span { display: block; margin-top: 6px; font-size: 14px; color: #3D4B50; }
-    .hero-facts small { display: none; }
+    /* ============ 第一屏右側（12-04）：三個入口（樂齡認知活動｜復能訓練｜找講師）搬上第一屏，原 #start 入口區移除 ============ */
+    .hero-intro { margin-bottom: 0; }
+    .hero-paths { margin: 32px 0 0; border-top: 1px solid var(--line); }
+    .hero-paths a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: padding .2s; }
+    .hero-paths strong { display: block; font-family: var(--serif-tc); font-weight: 900; font-size: 21px; line-height: 1.35; color: var(--jet-black); }
+    .hero-paths small { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.65; color: #4D5B60; }
+    .hero-paths i { flex: none; font-style: normal; font-size: 20px; color: var(--olive-bark); transition: transform .2s; }
+    .hero-paths a:hover { padding-left: 8px; }
+    .hero-paths a:hover i { transform: translateX(4px); }
+    .hero-paths a:focus-visible { outline: 2px solid var(--olive-bark); outline-offset: 2px; }
     @media (min-width: 1024px) {
-      .hero .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); column-gap: clamp(48px, 6vw, 96px); align-items: center; }
-      .hero-facts { margin: 0; display: block; }
-      .hero-facts li { display: grid; grid-template-columns: 124px minmax(0, 1fr); align-items: baseline; column-gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-      .hero-facts b { font-size: 44px; }
-      .hero-facts span { margin: 0; font-size: 17px; font-weight: 500; color: var(--jet-black, #13262F); }
-      .hero-facts small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; line-height: 1.6; color: #4D5B60; }
+      .hero .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); column-gap: clamp(48px, 6vw, 96px); align-items: center; }
+      .hero-paths { margin: 0; }
+      .hero-paths a { padding: 24px 0; }
+      .hero-paths strong { font-size: 24px; }
     }
   </style>
 </head>
@@ -1109,39 +1111,12 @@
       <div class="hero-main">
         <h1>用<em>職能治療師</em><span class="nw">的眼睛，</span><br>看懂生活</h1>
         <p class="hero-intro">我是施昱廷，<strong>職能治療師、長照課程講師</strong>。<br>在長照現場與課堂之間，把復能帶進每一個家、每一場培訓。</p>
-        <a href="#start" class="btn-primary hero-start">第一次來？從這裡開始 ↓</a>
       </div>
-      <ul class="hero-facts" aria-label="經歷摘要">
-        <li><b>800+</b><span>場授課<small>企業、學界、醫療、社福與政府單位</small></span></li>
-        <li><b>200+</b><span>個家庭<small>居家職能治療的陪伴經驗</small></span></li>
-        <li><b>18</b><span>套活動教案<small>樂齡認知與懷舊活動，現場帶過再整理</small></span></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- =================== 從這裡開始：依需求分流 =================== -->
-  <section id="start">
-    <div class="container">
-      <div class="finder-grid">
-        <a href="/lessons/" class="finder-card">
-          <div class="finder-no">01</div>
-          <h3>樂齡認知活動</h3>
-          <p>認知與懷舊活動教案，六個生活主題教案包。</p>
-          <span class="finder-go">看活動教案</span>
-        </a>
-        <a href="/articles/" class="finder-card">
-          <div class="finder-no">02</div>
-          <h3>復能訓練</h3>
-          <p>防跌、如廁、睡眠、中風後生活，在家就能做的方法。</p>
-          <span class="finder-go">看專欄文章</span>
-        </a>
-        <a href="/courses/" class="finder-card">
-          <div class="finder-no">03</div>
-          <h3>找講師</h3>
-          <p>長照繼續教育與企業講座，可依單位需求調整。</p>
-          <span class="finder-go">看課程邀約</span>
-        </a>
-      </div>
+      <nav class="hero-paths" aria-label="從這裡開始">
+        <a href="/lessons/"><span><strong>樂齡認知活動</strong><small>認知與懷舊活動教案，六個生活主題教案包。</small></span><i aria-hidden="true">→</i></a>
+        <a href="/articles/"><span><strong>復能訓練</strong><small>防跌、如廁、睡眠、中風後生活，在家就能做的方法。</small></span><i aria-hidden="true">→</i></a>
+        <a href="/courses/"><span><strong>找講師</strong><small>長照繼續教育與企業講座，可依單位需求調整。</small></span><i aria-hidden="true">→</i></a>
+      </nav>
     </div>
   </section>
 
