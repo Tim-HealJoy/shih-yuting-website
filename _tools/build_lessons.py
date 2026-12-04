@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""產生 /lessons/ 教案目錄頁，並更新 sitemap.xml。
+"""產生 /lessons/ 活動教案頁，並更新 sitemap.xml。
 
-目前是「目錄版」（lessons_data.py 的 PUBLISH_DETAIL = False）：只產生一頁目錄＋大禮包區塊，
-不產生每款教案的介紹頁，頁面上也沒有任何開始玩／下載的連結。
-PUBLISH_DETAIL 改成 True 會回到「總覽頁＋每款介紹頁」的版本。
+版面由 lessons_data.py 的 LESSONS_LAYOUT 決定：
+  "packs"   教案包版（2026-12-04 起）：6 個主題包＋留 Email＋18 套教案目錄；頁面在 build_packs.py、資料在 packs_data.py
+  "catalog" 目錄版：只有四類教案目錄＋留 Email（本檔的 build_catalog）
+兩種版面都不放任何開始玩／下載的連結（PUBLISH_DETAIL = False）。
+PUBLISH_DETAIL 改成 True 會回到「總覽頁＋每款介紹頁」的舊版本，沒有老闆同意不要改。
 
 用法（在官網資料夾根目錄）：python3 _tools/build_lessons.py
-資料來源：_tools/lessons_data.py（改文字、加教案都改那個檔）
+資料來源：_tools/lessons_data.py、_tools/packs_data.py（改文字、加教案都改這兩個檔）
 注意：lessons/ 底下的 HTML 都是產生出來的，不要直接手改。
 """
 import sys
@@ -22,11 +24,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 from lessons_data import (LESSONS, GROUPS, FMT_LABEL, CATALOG_GROUPS, CATALOG,  # noqa: E402
-                          PUBLISH_DETAIL, GIFT_API, GIFT_TITLE, GIFT_INTRO)
+                          PUBLISH_DETAIL, GIFT_API, GIFT_TITLE, GIFT_INTRO, LESSONS_LAYOUT)
 
 SITE = "https://otshih.com"
-TODAY = "2026-12-03"
-CSS_V = "20261203"
+TODAY = "2026-12-04"
+CSS_V = "20261204b"
 AUTHOR = {"@type": "Person", "name": "施昱廷", "url": SITE + "/about/"}
 GROUP_NAME = dict((g[0], g[1]) for g in GROUPS)
 
@@ -41,7 +43,7 @@ def ld(obj):
             + '\n  </script>\n')
 
 
-def head(title, desc, path, image, extra_ld):
+def head(title, desc, path, image, extra_ld, extra_css=()):
     url = SITE + path
     out = '''<!DOCTYPE html>
 <html lang="zh-TW">
@@ -80,6 +82,10 @@ def head(title, desc, path, image, extra_ld):
 '''
     out = (out.replace("%%TITLE%%", e(title)).replace("%%DESC%%", e(desc))
            .replace("%%URL%%", url).replace("%%IMAGE%%", image).replace("%%CSSV%%", CSS_V))
+    out = out.rstrip("\n") + "\n"
+    for css in extra_css:
+        out += '  <link rel="stylesheet" href="' + css + "?v=" + CSS_V + '">\n'
+    out += "\n"
     for obj in extra_ld:
         out += ld(obj)
     out += "</head>\n<body>\n"
@@ -109,7 +115,6 @@ CTA = '''
   <section class="article-cta">
     <div class="container">
       <div class="cta-card">
-        <span class="eyebrow">Speaking · Workshop</span>
         <h3>想讓團隊學會自己設計、自己帶？</h3>
         <p>活動設計與帶領技巧可以安排成課程或工作坊，到你的單位帶著同仁實作。我在企業、學界、醫療與社區累積授課逾 800 場。</p>
         <a href="/courses/" class="btn-primary" data-cta="lesson-to-courses">看課程與邀約方式</a>
@@ -428,6 +433,90 @@ def build_index_full():
 
 
 # ------------------------------------------------------------------ 目錄版總覽頁
+GIFT_JS = """
+    const giftForm = document.getElementById('gift-form');
+    const giftStatus = document.getElementById('gift-status');
+    const giftBtn = giftForm.querySelector('button');
+    let giftApi = giftForm.dataset.api || '';
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const o = new URLSearchParams(location.search).get('giftapi');
+      if (o && /^http:\\/\\/(localhost|127\\.0\\.0\\.1):\\d+$/.test(o)) giftApi = o;
+    }
+    function giftSay(msg, isError) {
+      giftStatus.textContent = msg;
+      giftStatus.className = 'gift-status' + (isError ? ' is-error' : '');
+    }
+    giftForm.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const v = document.getElementById('gift-email').value.trim();
+      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) { giftSay('請輸入正確的 Email。', true); return; }
+      if (!giftApi) { giftSay('預覽版：寄信功能還沒接上，現在不會寄出，也不會存下這個 Email。'); return; }
+      giftBtn.disabled = true; giftBtn.textContent = '寄送中…'; giftSay('');
+      try {
+        const r = await fetch(giftApi + '/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: v, website: document.getElementById('gift-website').value, source: 'lessons' }),
+        });
+        const d = await r.json().catch(() => ({}));
+        if (r.ok && d.ok) {
+          giftSay(d.state === 'queued' ? '收到了。今天領取的人比較多，信會在明天之內寄到。'
+                                       : '寄出了，請到信箱收信。沒看到的話，看一下「促銷內容」分頁或垃圾信匣。');
+          giftForm.reset();
+          window.otTrack && window.otTrack('generate_lead', { method: 'lesson_gift' });
+        } else if (d.error === 'invalid_email') {
+          giftSay('請輸入正確的 Email。', true);
+        } else if (r.status === 429) {
+          giftSay('操作太頻繁了，請晚一點再試。', true);
+        } else {
+          throw new Error('server');
+        }
+      } catch (err) {
+        giftSay('現在寄不出去，請晚一點再試，或到粉專留言給我。', true);
+      } finally {
+        giftBtn.disabled = false; giftBtn.textContent = '寄給我';
+      }
+    });
+"""
+
+
+def gift_form_html(form_cls="gift-form", btn_cls="btn-primary"):
+    """留 Email 領大禮包的表單（接 GIFT_API 寄信系統）。GIFT_JS 靠這裡的 id 運作。"""
+    return ('''        <form class="%%FCLS%%" id="gift-form" novalidate data-api="%%API%%">
+          <label for="gift-email" class="visually-hidden">Email</label>
+          <input type="email" id="gift-email" name="email" placeholder="name@example.com" autocomplete="email" required>
+          <input type="text" id="gift-website" name="website" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="%%BCLS%%" data-cta="lesson-gift-submit">寄給我</button>
+        </form>
+        <p class="gift-status" id="gift-status" role="status" aria-live="polite"></p>
+        <p class="gift-note">Email 只用來寄這三套教案，以及之後新教案上架、開課的通知。每封信最下面都有取消連結，隨時可以取消。</p>
+'''.replace("%%FCLS%%", form_cls).replace("%%BCLS%%", btn_cls).replace("%%API%%", e(GIFT_API)))
+
+
+def catalog_groups_html(by_slug):
+    """四個分類的教案目錄卡片（目錄版與教案包版共用）。"""
+    out = ""
+    for gid, gname, gdesc in CATALOG_GROUPS:
+        out += ('      <section class="lesson-group" id="' + gid + '">\n        <div class="group-head"><h2>' + e(gname)
+                + "</h2><p>" + e(gdesc) + '</p></div>\n        <div class="lessons-grid">\n')
+        for slug, (cg, abilities, role) in CATALOG.items():
+            if cg != gid:
+                continue
+            x = by_slug[slug]
+            badge = '<span class="gift-badge">大禮包收錄</span>' if role else ""
+            out += ('          <article class="lesson-card is-static">\n'
+                    '            <div class="cover-wrap"><img src="' + img(x) + '" alt="' + e(x["name"])
+                    + '" class="lesson-cover" width="1200" height="630" loading="lazy">' + badge + "</div>\n"
+                    '            <div class="lesson-body">\n'
+                    '              <div class="card-tags">' + fmt_tags(x)
+                    + "".join('<span class="card-tag">' + e(t) + "</span>" for t in abilities) + "</div>\n"
+                    '              <h3 class="lesson-title">' + e(x["name"]) + "</h3>\n"
+                    '              <p class="lesson-excerpt">' + e(x["card"]) + "</p>\n"
+                    "            </div>\n          </article>\n")
+        out += "        </div>\n      </section>\n"
+    return out
+
+
 def build_catalog():
     by_slug = dict((x["slug"], x) for x in LESSONS)
     n = len(CATALOG)
@@ -478,24 +567,7 @@ def build_catalog():
   <main class="lessons-main">
     <div class="container">
 """.replace("%%N%%", str(n)).replace("%%G%%", str(len(gift)))
-    for gid, gname, gdesc in CATALOG_GROUPS:
-        out += ('      <section class="lesson-group" id="' + gid + '">\n        <div class="group-head"><h2>' + e(gname)
-                + "</h2><p>" + e(gdesc) + '</p></div>\n        <div class="lessons-grid">\n')
-        for slug, (cg, abilities, role) in CATALOG.items():
-            if cg != gid:
-                continue
-            x = by_slug[slug]
-            badge = '<span class="gift-badge">大禮包收錄</span>' if role else ""
-            out += ('          <article class="lesson-card is-static">\n'
-                    '            <div class="cover-wrap"><img src="' + img(x) + '" alt="' + e(x["name"])
-                    + '" class="lesson-cover" width="1200" height="630" loading="lazy">' + badge + "</div>\n"
-                    '            <div class="lesson-body">\n'
-                    '              <div class="card-tags">' + fmt_tags(x)
-                    + "".join('<span class="card-tag">' + e(t) + "</span>" for t in abilities) + "</div>\n"
-                    '              <h3 class="lesson-title">' + e(x["name"]) + "</h3>\n"
-                    '              <p class="lesson-excerpt">' + e(x["card"]) + "</p>\n"
-                    "            </div>\n          </article>\n")
-        out += "        </div>\n      </section>\n"
+    out += catalog_groups_html(by_slug)
 
     out += ('\n      <section class="gift" id="gift" aria-labelledby="gift-title">\n'
             '        <span class="eyebrow">Gift · 3 Lessons</span>\n'
@@ -507,67 +579,14 @@ def build_catalog():
                 '<div class="gift-item"><span class="gift-role">' + e(role) + "</span><strong>" + e(x["name"])
                 + "</strong><p>" + e(x["card"]) + "</p></div></li>\n")
     out += """        </ol>
-        <form class="gift-form" id="gift-form" novalidate data-api="%%API%%">
-          <label for="gift-email" class="visually-hidden">Email</label>
-          <input type="email" id="gift-email" name="email" placeholder="name@example.com" autocomplete="email" required>
-          <input type="text" id="gift-website" name="website" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn-primary" data-cta="lesson-gift-submit">寄給我</button>
-        </form>
-        <p class="gift-status" id="gift-status" role="status" aria-live="polite"></p>
-        <p class="gift-note">Email 只用來寄這三套教案，以及之後新教案上架、開課的通知。每封信最下面都有取消連結，隨時可以取消。</p>
-      </section>
+%%FORM%%      </section>
 
       <p class="lessons-note">這些教案是帶活動用的素材，不是醫療處置，也不能取代評估與治療。想知道我怎麼設計教案，可以讀<a href="/articles/ai-lesson-plan-design/">〈AI 教案怎麼做？帶活動之前，我會先想好這三件事〉</a>。</p>
     </div>
   </main>
-""".replace("%%API%%", e(GIFT_API))
+""".replace("%%FORM%%", gift_form_html())
     out += CTA
-    js = """
-    const giftForm = document.getElementById('gift-form');
-    const giftStatus = document.getElementById('gift-status');
-    const giftBtn = giftForm.querySelector('button');
-    let giftApi = giftForm.dataset.api || '';
-    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
-      const o = new URLSearchParams(location.search).get('giftapi');
-      if (o && /^http:\\/\\/(localhost|127\\.0\\.0\\.1):\\d+$/.test(o)) giftApi = o;
-    }
-    function giftSay(msg, isError) {
-      giftStatus.textContent = msg;
-      giftStatus.className = 'gift-status' + (isError ? ' is-error' : '');
-    }
-    giftForm.addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const v = document.getElementById('gift-email').value.trim();
-      if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v)) { giftSay('請輸入正確的 Email。', true); return; }
-      if (!giftApi) { giftSay('預覽版：寄信功能還沒接上，現在不會寄出，也不會存下這個 Email。'); return; }
-      giftBtn.disabled = true; giftBtn.textContent = '寄送中…'; giftSay('');
-      try {
-        const r = await fetch(giftApi + '/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email: v, website: document.getElementById('gift-website').value, source: 'lessons' }),
-        });
-        const d = await r.json().catch(() => ({}));
-        if (r.ok && d.ok) {
-          giftSay(d.state === 'queued' ? '收到了。今天領取的人比較多，信會在明天之內寄到。'
-                                       : '寄出了，請到信箱收信。沒看到的話，看一下「促銷內容」分頁或垃圾信匣。');
-          giftForm.reset();
-          window.otTrack && window.otTrack('generate_lead', { method: 'lesson_gift' });
-        } else if (d.error === 'invalid_email') {
-          giftSay('請輸入正確的 Email。', true);
-        } else if (r.status === 429) {
-          giftSay('操作太頻繁了，請晚一點再試。', true);
-        } else {
-          throw new Error('server');
-        }
-      } catch (err) {
-        giftSay('現在寄不出去，請晚一點再試，或到粉專留言給我。', true);
-      } finally {
-        giftBtn.disabled = false; giftBtn.textContent = '寄給我';
-      }
-    });
-"""
-    out += footer(js)
+    out += footer(GIFT_JS)
     os.makedirs(os.path.join(ROOT, "lessons"), exist_ok=True)
     with open(os.path.join(ROOT, "lessons", "index.html"), "w", encoding="utf-8") as f:
         f.write(out)
@@ -586,6 +605,10 @@ def update_sitemap():
     if PUBLISH_DETAIL:
         for x in LESSONS:
             block += entry(SITE + path(x), "0.7", "monthly")
+    if LESSONS_LAYOUT == "packs":
+        import packs_data
+        for key in packs_data.PUBLISH_PACK_PAGES:
+            block += entry(SITE + "/lessons/" + key + "/", "0.8", "monthly")
     s = s.replace("</urlset>", block + "</urlset>")
     s = re.sub(r"\n{3,}", "\n\n", s)
     open(p, "w", encoding="utf-8").write(s)
@@ -610,8 +633,15 @@ def main():
             d = os.path.join(ROOT, "lessons", slug)
             if os.path.isdir(d):
                 shutil.rmtree(d)
-        build_catalog()
+        if LESSONS_LAYOUT == "packs":
+            import build_packs
+            build_packs.build_all()
+        else:
+            build_catalog()
     update_sitemap()
+    if LESSONS_LAYOUT == "packs" and not PUBLISH_DETAIL:
+        print("已產生 /lessons/ 教案包版（6 個主題包＋" + str(len(CATALOG)) + " 套教案目錄），並更新 sitemap.xml")
+        return
     print("已產生 /lessons/ " + ("總覽頁＋" + str(len(LESSONS)) + " 個介紹頁" if PUBLISH_DETAIL else "目錄頁（" + str(len(CATALOG)) + " 套、不含介紹頁）")
           + "，並更新 sitemap.xml")
 
