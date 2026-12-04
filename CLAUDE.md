@@ -25,7 +25,7 @@
 
 - `lessons/` 底下的 HTML 全部是產生出來的，**不要直接手改**（2026-12-04 有一段手改的內容，重跑產生程式就不見了）。
 - 改文字、加教案：改 `_tools/lessons_data.py`（18 套教案、分類、大禮包）或 `_tools/packs_data.py`（6 個主題包、常見問題、參考文獻、灶腳味內頁）→ 跑 `python3 _tools/build_lessons.py`（會重產頁面並更新 sitemap.xml）。
-- **目前是「教案包版」（2026-12-04 老闆選定，`lessons_data.py` 的 `LESSONS_LAYOUT = "packs"`）**：`/lessons/` 依序是 一堂課怎麼排 → 六個主題包（都寫「即將上架」，價格未定）→ 留 Email 領三套教案大禮包 → 18 套教案目錄（四類，首頁會連到 `#warmup`、`#nostalgia`、`#numbers`、`#paper`、`#gift`，這幾個位置不可以拿掉）→ 為什麼這樣設計 → 教案設計者 → 常見問題與參考文獻。頁面程式在 `_tools/build_packs.py`，樣式在 `assets/packs.css`。
+- **目前是「教案包版」（2026-12-04 老闆選定，`lessons_data.py` 的 `LESSONS_LAYOUT = "packs"`）**：`/lessons/` 依序是 一堂課怎麼排 → 六個主題包（都寫「即將上架」，價格未定）→ 留 Email 領三套教案大禮包 → 為什麼這樣設計 → 教案設計者 → 常見問題與參考文獻。**18 套教案目錄已移除（2026-12-04 老闆指示），不要加回來**；首頁會連到 `#how`、`#packs`、`#gift`，這幾個位置不可以拿掉。頁面程式在 `_tools/build_packs.py`，樣式在 `assets/packs.css`。
 - 主題包內頁目前只有灶腳味（`/lessons/kitchen/`）；要開新的內頁，在 `packs_data.py` 的 `PUBLISH_PACK_PAGES` 加上去，並在 `build_packs.py` 補那一包的內容。
 - **不放任何開始玩／下載連結，也不產生每款教案的介紹頁**（2026-12-03 老闆決定）；想試用的人留 Email 領大禮包。沒有老闆同意，不要把 `PUBLISH_DETAIL` 改成 True。`LESSONS_LAYOUT` 改回 `"catalog"` 會回到只有目錄＋留 Email 的舊版面。
 - 大禮包的留 Email 表單已接寄信工具（2026-12-04 `GIFT_API = "https://gift.otshih.com"`；寄信小系統在 tim-claude-agent 的 `100_Todo/projects/2026-12-03_教案大禮包寄信/cloud/`，v0.1.4 已上線）。寄信站只接受 otshih.com、www 與 `*-shih-yuting-website.j2hsi9123.workers.dev` 預覽網址送來的表單。

@@ -231,11 +231,7 @@
 /* 正式版（2026-12-04）：小標、留 Email 區塊定位、教案目錄 */
 .pk-gift h2, .pk-all h3 { text-wrap: balance; }
 .pk-kicker { display: inline-block; font-size: 13px; letter-spacing: .08em; color: var(--khaki-beige); margin-bottom: 6px; }
-#gift, #packs, #catalog, #how, #why, #faq, .pk-card { scroll-margin-top: 96px; }
-#catalog .lesson-group { padding: 28px 0 8px; }
-#catalog .lesson-group:first-of-type { padding-top: 4px; }
-#catalog .group-head { margin-bottom: 18px; }
-#catalog .group-head h2 { font-size: 22px; margin-bottom: 4px; }
+#gift, #packs, #how, #why, #author, #faq, .pk-card { scroll-margin-top: 96px; }
 @media (max-width: 640px) {
   .pk-gift-btn { flex: 1 1 100%; }
   .pk-all-cta { flex-wrap: wrap; }

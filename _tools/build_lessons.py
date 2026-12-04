@@ -3,7 +3,7 @@
 """產生 /lessons/ 活動教案頁，並更新 sitemap.xml。
 
 版面由 lessons_data.py 的 LESSONS_LAYOUT 決定：
-  "packs"   教案包版（2026-12-04 起）：6 個主題包＋留 Email＋18 套教案目錄；頁面在 build_packs.py、資料在 packs_data.py
+  "packs"   教案包版（2026-12-04 起）：6 個主題包＋留 Email（教案目錄 12-04 老闆指示移除）；頁面在 build_packs.py、資料在 packs_data.py
   "catalog" 目錄版：只有四類教案目錄＋留 Email（本檔的 build_catalog）
 兩種版面都不放任何開始玩／下載的連結（PUBLISH_DETAIL = False）。
 PUBLISH_DETAIL 改成 True 會回到「總覽頁＋每款介紹頁」的舊版本，沒有老闆同意不要改。
@@ -28,7 +28,7 @@ from lessons_data import (LESSONS, GROUPS, FMT_LABEL, CATALOG_GROUPS, CATALOG,  
 
 SITE = "https://otshih.com"
 TODAY = "2026-12-04"
-CSS_V = "20261204b"
+CSS_V = "20261204c"
 AUTHOR = {"@type": "Person", "name": "施昱廷", "url": SITE + "/about/"}
 GROUP_NAME = dict((g[0], g[1]) for g in GROUPS)
 
@@ -494,7 +494,7 @@ def gift_form_html(form_cls="gift-form", btn_cls="btn-primary"):
 
 
 def catalog_groups_html(by_slug):
-    """四個分類的教案目錄卡片（目錄版與教案包版共用）。"""
+    """四個分類的教案目錄卡片（目錄版用；教案包版已不放目錄）。"""
     out = ""
     for gid, gname, gdesc in CATALOG_GROUPS:
         out += ('      <section class="lesson-group" id="' + gid + '">\n        <div class="group-head"><h2>' + e(gname)
@@ -640,7 +640,7 @@ def main():
             build_catalog()
     update_sitemap()
     if LESSONS_LAYOUT == "packs" and not PUBLISH_DETAIL:
-        print("已產生 /lessons/ 教案包版（6 個主題包＋" + str(len(CATALOG)) + " 套教案目錄），並更新 sitemap.xml")
+        print("已產生 /lessons/ 教案包版（6 個主題包＋留 Email，不含教案目錄），並更新 sitemap.xml")
         return
     print("已產生 /lessons/ " + ("總覽頁＋" + str(len(LESSONS)) + " 個介紹頁" if PUBLISH_DETAIL else "目錄頁（" + str(len(CATALOG)) + " 套、不含介紹頁）")
           + "，並更新 sitemap.xml")

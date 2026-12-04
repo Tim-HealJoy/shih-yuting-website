@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
-"""/lessons/ 教案包版：總覽頁（6 個主題包＋留 Email＋18 套教案目錄）與主題包內頁。
+"""/lessons/ 教案包版：總覽頁（6 個主題包＋留 Email）與主題包內頁。
 
 由 build_lessons.py 呼叫（lessons_data.LESSONS_LAYOUT == "packs"），不要單獨執行。
-資料在 packs_data.py；導覽列、頁尾、留 Email 表單與教案目錄卡片沿用 build_lessons.py。
+資料在 packs_data.py；導覽列、頁尾、留 Email 表單沿用 build_lessons.py。
 """
 import os
 
@@ -87,7 +87,6 @@ def write(rel, s):
 
 # ───────────────────────── 總覽頁 ─────────────────────────
 def build_index():
-    n = len(CATALOG)
     faq_html, faq_ld = faq_block(P.INDEX_FAQS)
     ld_page = {
         "@context": "https://schema.org", "@type": "CollectionPage", "name": "樂齡認知活動教案包",
@@ -191,12 +190,6 @@ def build_index():
         <ul class="pk-gift-list">{gift_items}</ul>
       </div>
     </div>
-  </section>
-
-  <section class="pk-section pk-tint" id="catalog">
-    <div class="container">
-      <div class="pk-head"><h2>教案目錄</h2><p>目前共 {n} 套，照一堂課的用途分成四類：暖身猜一猜、懷舊聊往事、生活數字、紙筆動腦。</p></div>
-{B.catalog_groups_html(L)}    </div>
   </section>
 
   <section class="pk-section" id="why">

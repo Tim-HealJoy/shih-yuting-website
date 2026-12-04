@@ -653,7 +653,7 @@ LESSONS = [
 PUBLISH_DETAIL = False
 
 # /lessons/ 用哪個版面（2026-12-04 老闆選定 "packs"）：
-#   "packs"   教案包版：6 個主題包＋留 Email＋18 套教案目錄＋設計理由、設計者、常見問題（資料在 packs_data.py）
+#   "packs"   教案包版：6 個主題包＋留 Email＋設計理由、設計者、常見問題（資料在 packs_data.py）
 #   "catalog" 目錄版：只有四類教案目錄＋留 Email
 LESSONS_LAYOUT = "packs"
 
